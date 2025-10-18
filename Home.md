@@ -91,3 +91,65 @@ docker compose up -d
 
 # Verificar que todo está corriendo
 docker compose ps
+```
+
+Servicio | URL | Credenciales
+-- | -- | --
+Swagger API | http://localhost:8080/api/docs | -
+Swagger Auth | http://localhost:8080/auth/docs | -
+RabbitMQ Management | http://localhost:15672 | rabbit / rabbitpass
+Grafana | http://localhost:8080/grafana/ | admin / admin
+Prometheus | http://localhost:9090 | -
+
+---
+
+## 📂 Recursos del Proyecto
+
+### Documentación Técnica
+
+- 📘 [README Principal](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube#readme) - Guía completa de uso
+- 🏗️ [Arquitectura RabbitMQ](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/rabbitmq/ARQUITECTURA_RABBITMQ.md) - Colas, exchanges y DLX
+- 🌱 [Datos de Prueba](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/core/SEED_DATA.md) - Script de seed data
+
+### Colecciones y Pruebas
+
+- [Colección Postman](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/tree/main/collections) - 14 endpoints con tests automatizados
+- [Pruebas Unitarias - Core](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/tree/main/core/tests)
+- [Pruebas Unitarias - Auth](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/tree/main/auth_service/tests)
+
+### READMEs de Servicios
+
+- [API Principal (Core)](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/core/README.md)
+- [Servicio de Autenticación](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/auth_service/README.md)
+- [Worker de Procesamiento](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/worker/README.md)
+- [Colecciones Postman](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/collections/README.md)
+
+---
+
+## 🛠️ Stack Tecnológico
+
+### Backend & APIs
+- **Lenguaje:** Python 3.12
+- **Framework:** FastAPI
+- **Validación:** Pydantic
+- **Autenticación:** JWT (JSON Web Tokens)
+
+### Bases de Datos
+- **PostgreSQL 15** (2 instancias: auth + core)
+
+### Procesamiento Asíncrono
+- **Task Queue:** Celery
+- **Message Broker:** RabbitMQ 3.10
+- **Procesamiento de Video:** FFmpeg
+
+### Infraestructura
+- **Reverse Proxy:** Nginx 1.25
+- **Containerización:** Docker + Docker Compose
+- **Orquestación:** Docker Compose v2
+
+### Observabilidad
+- **Visualización:** Grafana
+- **Métricas:** Prometheus
+- **Logs:** Loki + Promtail
+- **Traces:** Tempo + Jaeger UI
+- **Exportadores:** nginx-exporter, pg-exporter, cAdvisor
