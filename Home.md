@@ -1,4 +1,4 @@
-# 🏀 ANB Rising Stars Showcase - Wiki del Proyecto
+# ANB Rising Stars Showcase - Wiki del Proyecto
 
 Documentación del proyecto **ANB Rising Stars Showcase**, un sistema completo de procesamiento de videos para la Asociación Nacional de Baloncesto (ANB).
 
