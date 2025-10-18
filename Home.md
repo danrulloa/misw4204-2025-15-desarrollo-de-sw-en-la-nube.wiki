@@ -103,13 +103,13 @@ Prometheus | http://localhost:9090 | -
 
 ---
 
-## 📂 Recursos del Proyecto
+## Recursos del Proyecto
 
 ### Documentación Técnica
 
-- 📘 [README Principal](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube#readme) - Guía completa de uso
-- 🏗️ [Arquitectura RabbitMQ](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/rabbitmq/ARQUITECTURA_RABBITMQ.md) - Colas, exchanges y DLX
-- 🌱 [Datos de Prueba](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/core/SEED_DATA.md) - Script de seed data
+- [README Principal](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube#readme) - Guía completa de uso
+- [Arquitectura RabbitMQ](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/rabbitmq/ARQUITECTURA_RABBITMQ.md) - Colas, exchanges y DLX
+- [Datos de Prueba](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/core/SEED_DATA.md) - Script de seed data
 
 ### Colecciones y Pruebas
 
@@ -126,7 +126,7 @@ Prometheus | http://localhost:9090 | -
 
 ---
 
-## 🛠️ Stack Tecnológico
+## Stack Tecnológico
 
 ### Backend & APIs
 - **Lenguaje:** Python 3.12
