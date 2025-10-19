@@ -38,9 +38,9 @@ El sistema ANB Rising Stars Showcase está construido con una arquitectura de mi
 **Health Check:** `GET /health` cada 15 segundos
 
 #### 2. Servicio de Autenticación (anb-auth-service)
-**Tecnología:** FastAPI + Python 3.12
-**Puerto Interno:** 8000
-**Propósito:** Gestión de usuarios, autenticación y tokens JWT
+- **Tecnología:** FastAPI + Python 3.12
+- **Puerto Interno:** 8000
+- **Propósito:** Gestión de usuarios, autenticación y tokens JWT
 
 **Responsabilidades:**
 - Registro de usuarios
@@ -54,8 +54,8 @@ El sistema ANB Rising Stars Showcase está construido con una arquitectura de mi
 **Health Check:** `GET /auth/api/v1/status` cada 15 segundos
 
 #### 3. Worker de Procesamiento (worker)
-**Tecnología:** Celery + Python 3.12 + FFmpeg
-**Propósito:** Procesamiento asíncrono de videos
+- **Tecnología:** Celery + Python 3.12 + FFmpeg
+- **Propósito:** Procesamiento asíncrono de videos
 
 **Responsabilidades:**
 - Recorte de videos a máximo 30 segundos
@@ -78,8 +78,8 @@ El sistema ANB Rising Stars Showcase está construido con una arquitectura de mi
 ### Bases de Datos
 
 #### 4. PostgreSQL Auth (anb-auth-db)
-**Imagen:** postgres:15-alpine
-**Propósito:** Base de datos del servicio de autenticación
+- **Imagen:** postgres:15-alpine
+- **Propósito:** Base de datos del servicio de autenticación
 
 **Configuración:**
 - Puerto interno: 5432
@@ -87,8 +87,8 @@ El sistema ANB Rising Stars Showcase está construido con una arquitectura de mi
 - Health check: `pg_isready` cada 10 segundos
 
 #### 5. PostgreSQL Core (anb-core-db)
-**Imagen:** postgres:15-alpine
-**Propósito:** Base de datos principal (videos, votos, players)
+- **Imagen:** postgres:15-alpine
+- **Propósito:** Base de datos principal (videos, votos, players)
 
 **Configuración:**
 - Puerto: 5432:5432 (expuesto para acceso externo)
@@ -99,8 +99,8 @@ El sistema ANB Rising Stars Showcase está construido con una arquitectura de mi
 ### Message Broker
 
 #### 6. RabbitMQ
-**Imagen:** rabbitmq:3.10-management
-**Propósito:** Broker de mensajes para tareas asíncronas
+- **Imagen:** rabbitmq:3.10-management
+- **Propósito:** Broker de mensajes para tareas asíncronas
 
 **Características:**
 - Management UI en puerto 15672
