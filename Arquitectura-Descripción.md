@@ -108,7 +108,7 @@ El sistema ANB Rising Stars Showcase está construido con una arquitectura de mi
 - Definiciones provisioned desde `rabbitmq/definitions.json`
 - Credenciales: rabbit / rabbitpass
 
-**Topología (ver [ARQUITECTURA_RABBITMQ.md](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/rabbitmq/ARQUITECTURA_RABBITMQ.md)):**
+**Topología (ver [ARQUITECTURA_RABBITMQ](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/rabbitmq/ARQUITECTURA_RABBITMQ.md)):**
 - Exchange `video` (direct) - Principal
 - Exchange `video-dlx` (direct) - Dead letter
 - Exchange `video-retry` (direct) - Reintentos
@@ -121,9 +121,9 @@ El sistema ANB Rising Stars Showcase está construido con una arquitectura de mi
 ### Infraestructura
 
 #### 7. Nginx (nginx-proxy)
-**Imagen:** nginx:1.25-alpine
-**Puerto:** 8080:80 (único puerto expuesto externamente)
-**Propósito:** Reverse proxy y gateway de la aplicación
+- **Imagen:** nginx:1.25-alpine
+- **Puerto:** 8080:80 (único puerto expuesto externamente)
+- **Propósito:** Reverse proxy y gateway de la aplicación
 
 **Configuración:**
 - Read-only filesystem (tmpfs para cache)
@@ -152,8 +152,8 @@ grafana_upstream   -> grafana:3000
 ### Observabilidad
 
 #### 8. Prometheus
-**Imagen:** prom/prometheus:latest
-**Propósito:** Recolección de métricas
+- **Imagen:** prom/prometheus:latest
+- **Propósito:** Recolección de métricas
 
 **Targets Configurados:**
 - prometheus:9090 (self)
@@ -167,9 +167,9 @@ grafana_upstream   -> grafana:3000
 **Evaluation Interval:** 30s
 
 #### 9. Grafana
-**Imagen:** grafana/grafana:11.2.0
-**Puerto Interno:** 3000
-**Acceso:** http://localhost:8080/grafana/
+- **Imagen:** grafana/grafana:11.2.0
+- **Puerto Interno:** 3000
+- **Acceso:** http://localhost:8080/grafana/
 
 **Credenciales:** admin / admin
 
@@ -180,41 +180,39 @@ grafana_upstream   -> grafana:3000
 **Volumen:** `grafana_data` (persistencia de dashboards)
 
 #### 10. Loki
-**Imagen:** grafana/loki:2.9.4
-**Propósito:** Agregación de logs
+- **Imagen:** grafana/loki:2.9.4
+- **Propósito:** Agregación de logs
 
-**Configuración:** `observability/loki/config.yml`
-**Volumen:** `loki_data`
+- **Configuración:** `observability/loki/config.yml`
+- **Volumen:** `loki_data`
 
 #### 11. Promtail
-**Imagen:** grafana/promtail:2.9.4
-**Propósito:** Recolección de logs de contenedores Docker
+- **Imagen:** grafana/promtail:2.9.4
+- **Propósito:** Recolección de logs de contenedores Docker
 
 **Volúmenes:**
 - `/var/lib/docker/containers` - Logs de contenedores
 - `/var/run/docker.sock` - Socket de Docker
 
 #### 12. nginx-exporter
-**Imagen:** nginx/nginx-prometheus-exporter:0.11.0
-**Puerto Interno:** 9113
-**Propósito:** Exportar métricas de Nginx a Prometheus
-
-**Scrape URL:** http://nginx:80/nginx_status
+- **Imagen:** nginx/nginx-prometheus-exporter:0.11.0
+- **Puerto Interno:** 9113
+- **Propósito:** Exportar métricas de Nginx a Prometheus
 
 #### 13. pg-exporter-auth
-**Imagen:** prometheuscommunity/postgres-exporter:v0.15.0
-**Puerto Interno:** 9187
-**Propósito:** Exportar métricas de PostgreSQL Auth
+- **Imagen:** prometheuscommunity/postgres-exporter:v0.15.0
+- **Puerto Interno:** 9187
+- **Propósito:** Exportar métricas de PostgreSQL Auth
 
 #### 14. pg-exporter-core
-**Imagen:** prometheuscommunity/postgres-exporter:v0.15.0
-**Puerto Interno:** 9187
-**Propósito:** Exportar métricas de PostgreSQL Core
+- **Imagen:** prometheuscommunity/postgres-exporter:v0.15.0
+- **Puerto Interno:** 9187
+- **Propósito:** Exportar métricas de PostgreSQL Core
 
 #### 15. cAdvisor
-**Imagen:** gcr.io/cadvisor/cadvisor:latest
-**Puerto Interno:** 8080
-**Propósito:** Métricas de contenedores Docker (CPU, memoria, red, disco)
+- **Imagen:** gcr.io/cadvisor/cadvisor:latest
+- **Puerto Interno:** 8080
+- **Propósito:** Métricas de contenedores Docker (CPU, memoria, red, disco)
 
 **Volúmenes:**
 - `/:/rootfs:ro`
@@ -227,15 +225,15 @@ grafana_upstream   -> grafana:3000
 ## Redes
 
 ### Red Pública (anb-public)
-**Propósito:** Conectar servicios que necesitan acceso externo
+- **Propósito:** Conectar servicios que necesitan acceso externo
 
 **Servicios Conectados:**
 - nginx (puerta de entrada)
 - anb-core-db (acceso directo a BD)
 
 ### Red Interna (anb-internal)
-**Propósito:** Comunicación entre servicios
-**Configuración:** `internal: true` (sin acceso externo)
+- **Propósito:** Comunicación entre servicios
+- **Configuración:** `internal: true` (sin acceso externo)
 
 **Servicios Conectados:** Todos los 15 servicios
 
@@ -390,18 +388,6 @@ Límites de recursos configurables en `compose.yaml` (actualmente sin límites)
 ---
 
 ## Decisiones de Diseño
-
-### ¿Por qué Docker Compose y no Kubernetes?
-- Proyecto académico con enfoque en aprendizaje
-- Simplicidad de despliegue local
-- Menor complejidad operacional
-- Suficiente para cargas moderadas
-
-### ¿Por qué FastAPI?
-- Performance superior (async/await)
-- Validación automática con Pydantic
-- Documentación OpenAPI automática
-- Tipado estático
 
 ### ¿Por qué RabbitMQ y no Redis/SQS?
 - Dead Letter Queues nativas
