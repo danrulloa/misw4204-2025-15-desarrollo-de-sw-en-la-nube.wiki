@@ -1,18 +1,37 @@
-# Arquitectura - Modelo de Despliegue
-
 Descripción del modelo de despliegue del sistema ANB Rising Stars Showcase, mostrando la distribución de componentes en contenedores Docker y sus interacciones.
 
 ---
 
 ## Diagrama de Despliegue
+###  [¡¡OJO: PARA VER MEJOR EL DIAGRAMA ABRIR EN NUEVA PESTAÑA!!](https://private-user-images.githubusercontent.com/133672317/503005416-551f29f9-20ce-46bc-ba57-b8edfef6c553.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjA5MDI4MjEsIm5iZiI6MTc2MDkwMjUyMSwicGF0aCI6Ii8xMzM2NzIzMTcvNTAzMDA1NDE2LTU1MWYyOWY5LTIwY2UtNDZiYy1iYTU3LWI4ZWRmZWY2YzU1My5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMDE5JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTAxOVQxOTM1MjFaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1jYTFhNWYwYjMzNGU5YjNmZDA1YmE5MzI3ZGRhMDYwZTE1YzRkZjBiZmFkNDdlMDdiOGRlOTc2OGNiZTk0ZDc4JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.-zdhJEFnyzmHpG4ZfyaQL4sYXysRvdSdx2Qk1D1mE0g)
+<img width="3600" height="300" alt="despliege" src="https://github.com/user-attachments/assets/551f29f9-20ce-46bc-ba57-b8edfef6c553" />
+---
 
-<img width="1660" height="1600" alt="DiagramaDespliege" src="https://github.com/user-attachments/assets/aa2776ba-d74a-4dfb-a9bf-64739adfec94" />
+El diagrama muestra:
+- **Host:** Docker Engine ejecutando 15 contenedores
+- **Redes:** anb-public (externa) y anb-internal (interna aislada)
+- **Cliente Externo:** Acceso HTTP/HTTPS al puerto 8080
+- **Contenedores de aplicación:** anb_api, auth-service, worker, nginx
+- **Contenedores de infraestructura:** PostgreSQL (auth y core), RabbitMQ
+- **Stack de observabilidad:** Grafana, Prometheus, Loki, Promtail, cAdvisor, exporters
+- **Volúmenes persistentes:** Datos de bases de datos, colas, logs y storage
+- **Bindings de puertos:** Exposición controlada de servicios
+
+---
+
+## Vista General
+
+- **Total de servicios:** 15 contenedores
+- **Redes Docker:** 2 (anb-public, anb-internal)
+- **Volúmenes persistentes:** 5 named volumes
+- **Puerto expuesto:** 8080 (Nginx)
+- **Archivo de orquestación:** [compose.yaml](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/compose.yaml)
 
 ---
 
 ## Capas de la Arquitectura
 
-El sistema está organizado en 5 capas principales:
+El sistema está organizado en 6 capas principales:
 
 1. **CI/CD & Calidad** - Herramientas de integración continua y análisis de código
 2. **Capa de Borde** - API Gateway y punto de entrada externo
@@ -38,8 +57,8 @@ El sistema está organizado en 5 capas principales:
 - GitHub Actions (CI/CD)
 
 #### Runners
-- **Herramienta:** GitHub Actions Runners
-- **Propósito:** Ejecución de pipelines CI/CD
+**Herramienta:** GitHub Actions Runners
+**Propósito:** Ejecución de pipelines CI/CD
 
 **Tareas:**
 - Ejecución de tests unitarios
@@ -48,8 +67,8 @@ El sistema está organizado en 5 capas principales:
 - Despliegue automatizado
 
 #### Revisor de código estático
-- **Herramienta:** SonarQube (mencionado en documentación)
-- **Propósito:** Análisis de calidad de código
+**Herramienta:** SonarQube (mencionado en documentación)
+**Propósito:** Análisis de calidad de código
 
 **Métricas:**
 - Code coverage
@@ -58,12 +77,14 @@ El sistema está organizado en 5 capas principales:
 - Duplicación de código
 
 #### Generación de carga
-- **Herramienta:** k6 (en desarrollo)
-- **Propósito:** Pruebas de carga y performance
+**Herramienta:** k6 (en desarrollo)
+**Propósito:** Pruebas de carga y performance
+
+**Estado:** En desarrollo para Entrega 1
 
 #### Repositorio de imágenes
-- **Herramienta:** Docker Hub / GitHub Container Registry
-- **Propósito:** Almacenamiento de imágenes Docker
+**Herramienta:** Docker Hub / GitHub Container Registry
+**Propósito:** Almacenamiento de imágenes Docker
 
 **Imágenes almacenadas:**
 - anb_api
@@ -119,10 +140,10 @@ El sistema está organizado en 5 capas principales:
 
 ### Servicio de Autenticación / Autorización
 
-- **Contenedor:** anb-auth-service
-- **Imagen:** Build desde `./auth_service/Dockerfile`
-- **Puerto Interno:** 8000
-- **Tecnología:** FastAPI + Python 3.12
+**Contenedor:** anb-auth-service
+**Imagen:** Build desde `./auth_service/Dockerfile`
+**Puerto Interno:** 8000
+**Tecnología:** FastAPI + Python 3.12
 
 **Responsabilidades:**
 - Registro de usuarios
@@ -149,10 +170,10 @@ El sistema está organizado en 5 capas principales:
 
 ### Core REST API
 
-- **Contenedor:** anb_api
-- **Imagen:** Build desde `./core/Dockerfile`
-- **Puerto Interno:** 8000
-- **Tecnología:** FastAPI + Python 3.12
+**Contenedor:** anb_api
+**Imagen:** Build desde `./core/Dockerfile`
+**Puerto Interno:** 8000
+**Tecnología:** FastAPI + Python 3.12
 
 **Responsabilidades:**
 - Gestión de videos (CRUD)
@@ -179,6 +200,7 @@ El sistema está organizado en 5 capas principales:
 
 **Endpoints expuestos:**
 - `/health` - Health check
+- `/metrics` - Métricas de Prometheus
 - `/docs` - Swagger UI
 - `/redoc` - ReDoc
 - `/api/videos/*` - Gestión de videos
@@ -190,10 +212,10 @@ El sistema está organizado en 5 capas principales:
 
 ### Cola de mensajería
 
-- **Contenedor:** rabbitmq
-- **Imagen:** rabbitmq:3.10-management
-- **Puertos Internos:** 5672 (AMQP), 15672 (Management)
-- **Propósito:** Message broker para tareas asíncronas
+**Contenedor:** rabbitmq
+**Imagen:** rabbitmq:3.10-management
+**Puertos Internos:** 5672 (AMQP), 15672 (Management)
+**Propósito:** Message broker para tareas asíncronas
 
 **Configuración:**
 - **Red:** internal
@@ -232,10 +254,10 @@ El sistema está organizado en 5 capas principales:
 
 ### Worker
 
-- **Contenedor:** worker
-- **Imagen:** Build desde `./worker/Dockerfile`
-- **Tecnología:** Celery + Python 3.12 + FFmpeg
-- **Propósito:** Procesamiento asíncrono de videos
+**Contenedor:** worker
+**Imagen:** Build desde `./worker/Dockerfile`
+**Tecnología:** Celery + Python 3.12 + FFmpeg
+**Propósito:** Procesamiento asíncrono de videos
 
 **Responsabilidades:**
 - Consumir tareas de `video_tasks`
@@ -275,10 +297,10 @@ El sistema está organizado en 5 capas principales:
 
 ### Base de Datos (Auth)
 
-- **Contenedor:** anb-auth-db
-- **Imagen:** postgres:15-alpine
-- **Puerto Interno:** 5432
-- **Propósito:** Base de datos del servicio de autenticación
+**Contenedor:** anb-auth-db
+**Imagen:** postgres:15-alpine
+**Puerto Interno:** 5432
+**Propósito:** Base de datos del servicio de autenticación
 
 **Configuración:**
 - **Red:** internal
@@ -295,6 +317,7 @@ El sistema está organizado en 5 capas principales:
 - users
 - sessions
 - refresh_tokens
+- groups, permissions (no usadas en Entrega 1)
 
 **Acceso:** Solo interno (servicios en red `internal`)
 
@@ -302,10 +325,10 @@ El sistema está organizado en 5 capas principales:
 
 ### Base de Datos (Core)
 
-- **Contenedor:** anb-core-db
-- **Imagen:** postgres:15-alpine
-- **Puertos:** 5432:5432 (expuesto externamente)
-- **Propósito:** Base de datos principal (videos, votos)
+**Contenedor:** anb-core-db
+**Imagen:** postgres:15-alpine
+**Puertos:** 5432:5432 (expuesto externamente)
+**Propósito:** Base de datos principal (videos, votos)
 
 **Configuración:**
 - **Redes:** internal, public
@@ -332,11 +355,11 @@ El sistema está organizado en 5 capas principales:
 
 ### Monitores de recursos
 
-- **Componente:** cAdvisor
-- **Contenedor:** cadvisor
-- **Imagen:** gcr.io/cadvisor/cadvisor:latest
-- **Puerto Interno:** 8080
-- **Propósito:** Métricas de contenedores Docker
+**Componente:** cAdvisor
+**Contenedor:** cadvisor
+**Imagen:** gcr.io/cadvisor/cadvisor:latest
+**Puerto Interno:** 8080
+**Propósito:** Métricas de contenedores Docker
 
 **Volúmenes:**
 - `/:/rootfs:ro`
@@ -357,9 +380,9 @@ El sistema está organizado en 5 capas principales:
 **Componente:** Promtail + Loki
 
 #### Promtail
-- **Contenedor:** promtail
-- **Imagen:** grafana/promtail:2.9.4
-- **Propósito:** Recolección de logs de contenedores
+**Contenedor:** promtail
+**Imagen:** grafana/promtail:2.9.4
+**Propósito:** Recolección de logs de contenedores
 
 **Volúmenes:**
 - `./observability/promtail/config.yml:/etc/promtail/config.yml:ro`
@@ -373,10 +396,10 @@ El sistema está organizado en 5 capas principales:
 - Envío a Loki
 
 #### Loki
-- **Contenedor:** loki
-- **Imagen:** grafana/loki:2.9.4
-- **Puerto Interno:** 3100
-- **Propósito:** Agregación y almacenamiento de logs
+**Contenedor:** loki
+**Imagen:** grafana/loki:2.9.4
+**Puerto Interno:** 3100
+**Propósito:** Agregación y almacenamiento de logs
 
 **Volúmenes:**
 - `./observability/loki/config.yml:/etc/loki/config.yml:ro`
@@ -392,9 +415,10 @@ El sistema está organizado en 5 capas principales:
 ### Exportadores de Métricas
 
 #### nginx-exporter
-- **Contenedor:** nginx-exporter
-- **Imagen:** nginx/nginx-prometheus-exporter:0.11.0
-- **Puerto Interno:** 9113
+**Contenedor:** nginx-exporter
+**Imagen:** nginx/nginx-prometheus-exporter:0.11.0
+**Puerto Interno:** 9113
+**Scrape URL:** http://nginx:80/nginx_status
 
 **Métricas:**
 - Requests totales
@@ -402,10 +426,10 @@ El sistema está organizado en 5 capas principales:
 - Upstream status
 
 #### pg-exporter-auth
-- **Contenedor:** pg-exporter-auth
-- **Imagen:** prometheuscommunity/postgres-exporter:v0.15.0
-- **Puerto Interno:** 9187
-- **Target:** anb-auth-db
+**Contenedor:** pg-exporter-auth
+**Imagen:** prometheuscommunity/postgres-exporter:v0.15.0
+**Puerto Interno:** 9187
+**Target:** anb-auth-db
 
 **Métricas:**
 - Conexiones activas
@@ -413,10 +437,10 @@ El sistema está organizado en 5 capas principales:
 - Cache hit ratio
 
 #### pg-exporter-core
-- **Contenedor:** pg-exporter-core
-- **Imagen:** prometheuscommunity/postgres-exporter:v0.15.0
-- **Puerto Interno:** 9187
-- **Target:** anb-core-db
+**Contenedor:** pg-exporter-core
+**Imagen:** prometheuscommunity/postgres-exporter:v0.15.0
+**Puerto Interno:** 9187
+**Target:** anb-core-db
 
 **Métricas:**
 - Conexiones activas
@@ -428,10 +452,10 @@ El sistema está organizado en 5 capas principales:
 ### Sistema de Monitoreo
 
 #### Prometheus
-- **Contenedor:** prometheus
-- **Imagen:** prom/prometheus:latest
-- **Puerto Interno:** 9090
-- **Propósito:** Recolección y almacenamiento de métricas
+**Contenedor:** prometheus
+**Imagen:** prom/prometheus:latest
+**Puerto Interno:** 9090
+**Propósito:** Recolección y almacenamiento de métricas
 
 **Volumen:**
 - `./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro`
@@ -450,10 +474,10 @@ El sistema está organizado en 5 capas principales:
 - cadvisor:8080
 
 #### Grafana
-- **Contenedor:** grafana
-- **Imagen:** grafana/grafana:11.2.0
-- **Puerto Interno:** 3000
-- **Acceso:** http://localhost:8080/grafana/
+**Contenedor:** grafana
+**Imagen:** grafana/grafana:11.2.0
+**Puerto Interno:** 3000
+**Acceso:** http://localhost:8080/grafana/
 
 **Volúmenes:**
 - `./observability/grafana/provisioning:/etc/grafana/provisioning:ro`
@@ -476,17 +500,17 @@ El sistema está organizado en 5 capas principales:
 ## Redes Docker
 
 ### Red Pública (anb-public)
-- **Tipo:** Bridge
-- **Propósito:** Conectar servicios que necesitan acceso externo
+**Tipo:** Bridge
+**Propósito:** Conectar servicios que necesitan acceso externo
 
 **Servicios:**
 - nginx (gateway)
 - anb-core-db (acceso directo a BD)
 
 ### Red Interna (anb-internal)
-- **Tipo:** Bridge (internal: true)
-- **Propósito:** Comunicación entre servicios
-- **Seguridad:** Sin acceso externo
+**Tipo:** Bridge (internal: true)
+**Propósito:** Comunicación entre servicios
+**Seguridad:** Sin acceso externo
 
 **Servicios:** Todos los 15 contenedores
 
@@ -687,7 +711,7 @@ docker compose up -d --build --force-recreate
 
 **Archivo principal:** [compose.yaml](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/compose.yaml)
 
-- **Total de servicios:** 15 contenedores
-- **Redes:** 2 (public, internal)
-- **Volúmenes:** 5 named volumes + múltiples bind mounts
+**Total de servicios:** 15 contenedores
+**Redes:** 2 (public, internal)
+**Volúmenes:** 5 named volumes + múltiples bind mounts
 ```
