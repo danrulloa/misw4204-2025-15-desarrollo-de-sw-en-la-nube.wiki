@@ -1,6 +1,4 @@
-# Cómo Iniciar
-
-Guía completa para configurar y ejecutar el proyecto ANB Rising Stars Showcase en tu entorno local.
+## Guía completa para configurar y ejecutar el proyecto ANB Rising Stars Showcase en tu entorno local.
 
 ---
 
