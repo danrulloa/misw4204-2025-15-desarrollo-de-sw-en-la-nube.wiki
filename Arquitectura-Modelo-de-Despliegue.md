@@ -395,7 +395,6 @@ El sistema está organizado en 5 capas principales:
 - **Contenedor:** nginx-exporter
 - **Imagen:** nginx/nginx-prometheus-exporter:0.11.0
 - **Puerto Interno:** 9113
-- **Scrape URL:** http://nginx:80/nginx_status
 
 **Métricas:**
 - Requests totales
