@@ -38,24 +38,6 @@ El stack está compuesto por las siguientes herramientas integradas:
 - Usuario: `admin`
 - Contraseña: `admin`
 
-### Funcionalidades de Grafana
-
-**Exploración de Métricas:**
-1. Ir a **Explore** (icono de brújula)
-2. Seleccionar **Prometheus** como datasource
-3. Escribir consultas PromQL
-
-**Consulta de Logs:**
-1. Ir a **Explore**
-2. Seleccionar **Loki** como datasource
-3. Escribir consultas LogQL
-
-**Dashboards:**
-- Crear dashboards personalizados para visualizar métricas y logs
-- Los datasources de Prometheus y Loki están pre-configurados
-
----
-
 ## Configuración de Prometheus
 
 **Archivo:** `observability/prometheus/prometheus.yml`
@@ -179,28 +161,6 @@ docker compose logs -f prometheus
 docker compose logs -f promtail
 ```
 
-### Acceder a Prometheus internamente
-
-```bash
-# Verificar targets configurados
-docker compose exec prometheus wget -O- http://localhost:9090/targets
-
-# Consultar una métrica específica
-docker compose exec prometheus wget -O- 'http://localhost:9090/api/v1/query?query=up'
-```
-
-### Verificar Loki
-
-```bash
-# Verificar que Loki está listo
-docker compose exec promtail wget -O- http://loki:3100/ready
-
-# Ver métricas de Loki
-docker compose exec prometheus wget -O- http://loki:3100/metrics
-```
-
----
-
 ## Troubleshooting
 
 ### Grafana no carga
@@ -224,11 +184,6 @@ docker compose restart grafana
 2. Ir a **Explore** > **Prometheus**
 3. Ejecutar consulta: `up` (debe mostrar todos los servicios)
 
-**Verificar desde línea de comandos:**
-```bash
-docker compose exec prometheus wget -O- http://localhost:9090/targets
-```
-
 ### Loki no muestra logs
 
 **Verificar Promtail:**
@@ -238,10 +193,6 @@ docker compose ps promtail
 
 # Ver logs de Promtail
 docker compose logs promtail
-
-# Verificar conectividad con Loki
-docker compose exec promtail wget -O- http://loki:3100/ready
-```
 
 ### Detener servicios de observabilidad
 
