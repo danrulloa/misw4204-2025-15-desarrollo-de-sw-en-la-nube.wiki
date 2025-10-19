@@ -19,9 +19,9 @@ El sistema ANB Rising Stars Showcase está construido con una arquitectura de mi
 ### Servicios de Aplicación
 
 #### 1. API Principal (anb_api)
-**Tecnología:** FastAPI + Python 3.12
-**Puerto Interno:** 8000
-**Propósito:** API REST principal para gestión de videos y votaciones
+- **Tecnología:** FastAPI + Python 3.12
+- **Puerto Interno:** 8000
+- **Propósito:** API REST principal para gestión de videos y votaciones
 
 **Responsabilidades:**
 - Gestión de videos (upload, consulta, eliminación)
