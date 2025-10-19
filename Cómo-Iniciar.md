@@ -8,24 +8,9 @@ Guía completa para configurar y ejecutar el proyecto ANB Rising Stars Showcase 
 
 Antes de comenzar, asegúrate de tener instalado:
 
-- **Docker Desktop** (o Docker Engine) versión 20.10 o superior
-- **Docker Compose** v2 (incluido en Docker Desktop)
+- **Docker Desktop** (o Docker Engine)
+  - **Docker Compose** v2 (incluido en Docker Desktop)
 - **Git** para clonar el repositorio
-- **Mínimo 4GB de RAM** disponible para los contenedores
-- **Espacio en disco:** Al menos 5GB libres
-
-### Verificar instalación
-
-```bash
-# Verificar Docker
-docker --version
-
-# Verificar Docker Compose
-docker compose version
-
-# Verificar Git
-git --version
-```
 
 ---
 
@@ -79,7 +64,7 @@ docker compose logs -f rabbitmq
 
 ## Paso 3: Cargar Datos de Prueba (Opcional)
 
-Para facilitar las pruebas, puedes cargar datos de ejemplo en la base de datos:
+Para facilitar pruebas, puedes cargar datos de ejemplo en la base de datos:
 
 ```bash
 docker compose exec anb_api python seed_data.py
@@ -102,8 +87,8 @@ Una vez que todos los servicios estén corriendo, puedes acceder a:
 
 | Servicio | URL | Descripción |
 |----------|-----|-------------|
-| Swagger API Principal | http://localhost:8080/api/docs | Documentación interactiva de la API Core |
-| ReDoc API Principal | http://localhost:8080/api/redoc | Documentación alternativa de la API Core |
+| Swagger API core | http://localhost:8080/api/docs | Documentación interactiva de la API Core |
+| ReDoc API core | http://localhost:8080/api/redoc | Documentación alternativa de la API Core |
 | Swagger Autenticación | http://localhost:8080/auth/docs | Documentación del servicio de autenticación |
 | ReDoc Autenticación | http://localhost:8080/auth/redoc | Documentación alternativa de autenticación |
 
@@ -113,8 +98,8 @@ Una vez que todos los servicios estén corriendo, puedes acceder a:
 |----------|-----|--------------|-------------|
 | RabbitMQ Management | http://localhost:15672 | usuario: `rabbit`<br>contraseña: `rabbitpass` | Gestión de colas y mensajes |
 | Grafana | http://localhost:8080/grafana/ | usuario: `admin`<br>contraseña: `admin` | Dashboards y visualización |
-| Prometheus | http://localhost:9090 | - | Métricas del sistema |
-| Jaeger UI (Tempo) | http://localhost:16686 | - | Distributed tracing |
+| Prometheus |  | - | Métricas del sistema |
+| Jaeger UI (Tempo) |  | - | Distributed tracing |
 
 Para más detalles sobre observabilidad, consulta: [Observabilidad](Observabilidad)
 
@@ -391,17 +376,6 @@ docker volume prune
 # Levantar de nuevo
 docker compose up -d --build
 ```
-
----
-
-## Desarrollo Local (sin Docker)
-
-Si necesitas ejecutar servicios individuales para desarrollo local, consulta los READMEs específicos:
-
-- [core/README.md](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/core/README.md) - API Principal
-- [auth_service/README.md](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/auth_service/README.md) - Servicio de Autenticación
-- [worker/README.md](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/worker/README.md) - Worker de Procesamiento
-
 ---
 
 ## Próximos Pasos
