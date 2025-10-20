@@ -1,8 +1,187 @@
 La primera entrega del proyecto comprende la implementación de una **API REST escalable con orquestación de tareas asíncronas** para el procesamiento de archivos de video. Esta entrega establece los fundamentos de la arquitectura de microservicios que se utilizará en las siguientes fases del proyecto.
-
+---
 ### [--> LINK AL VIDEO DE PRESENTACIÓN DE ENTREGA 1<--](https://uniandes-my.sharepoint.com/:v:/g/personal/d_ulloa_uniandes_edu_co/ETRwmvtwl1tOt-pavZMysVABmnp1PJcrCODj6w8N9bc8OA?e=vwvuGg)
+---
+## PRuebas de Carga - Escenario 1: Capacidad de la Capa Web
 
+**Objetivo:** Determinar el número de usuarios concurrentes que la API soporta manteniendo SLOs.
 
+**[VER RESULTADOS COMPLETOS →](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/wiki/Pruebas-Plan#an%C3%A1lisis-de-resultados)**
+
+## Resumen de Resultados
+
+### Prueba 1: Sanidad (Smoke Test)
+- **Configuración:** 5 VUs durante 1 minuto
+- ✅ **Resultado:** p95 = 786 ms (< 1s)
+- ✅ **Tasa de éxito:** 100%
+- ✅ **Sin errores 4xx/5xx**
+
+**Análisis:**
+- La prueba de sanidad confirma que el flujo de subida funciona correctamente en condiciones de baja concurrencia
+- El p95 de 786 ms está por debajo del SLO más estricto (1s), por lo que se considera aceptable
+- No se observan errores 4xx/5xx ni timeouts
+
+**Conclusión:**
+- Sanidad claramente cumple con el objetivo; el sistema está operativo y las métricas se recogen correctamente
+
+---
+
+### Prueba 2: Escalamiento Rápido (Ramp-up)
+- **Configuración:** Ramp-up hasta 100 VUs
+- ⚠️ **Resultado:** p95 > 1s con más de 5 VUs concurrentes
+- **Observación:** Degradación de latencia en entorno local con recursos limitados
+- **Cuello de botella identificado:** I/O de disco y buffering de Nginx
+
+**Análisis:**
+- En este entorno (máquina local con Docker Desktop y recursos limitados) la API comienza a degradarse cuando se incrementan los VUs más allá de ~5 concurrentes
+- Aunque el throughput sube, el p95 crece y supera el umbral estricto de 1s, indicando que la API no mantiene el SLO bajo esa carga
+- Probablemente los factores limitantes son I/O de disco (escritura temporal de uploads) o configuración de Nginx/proxy buffering
+
+**Conclusión:**
+- Solo soportamos 5 VUs sin degradación significativa en latencia en este entorno. Por encima de ese nivel la latencia p95 ya supera 1s
+
+**Recomendaciones:**
+- Investigar y optimizar:
+  - Nginx: streaming y proxy buffering para evitar grandes buffers en memoria
+  - Aumentar recursos (CPU/RAM) o ejecutar la prueba en infraestructura con más capacidad para evaluar un techo real
+
+---
+
+### Prueba 3: Sostenida Corta
+- **Configuración:** 5 minutos al 80% del nivel aceptable (ajustado a 5 VUs por la degradación observada)
+- ✅ **Sin errores 5xx** (disponibilidad mantenida)
+- ⚠️ **Latencia p95 degradada** vs sanidad
+- **Conclusión:** El sistema mantiene disponibilidad funcional bajo carga
+
+**Análisis:**
+- La prueba sostenida confirma que, aunque la latencia p95 está degradada comparada con sanidad, el servicio no entra en fallo ni retorna errores 5xx
+- Esto indica que el sistema sufre en latencia pero mantiene disponibilidad funcional
+
+**Conclusión:**
+- Igual que en Escalamiento, hay degradación en latencia pero sin errores. El sistema puede sostener la carga a costa de mayor latencia
+
+**Recomendaciones:**
+- Si el SLO es p95 ≤ 1s, entonces este entorno no cumple; si el SLO tolera p95 ≤ 5s, la carga es aceptable
+- Priorizar mitigaciones: optimización de uploads streaming, tuning de proxy, evaluar subida directa a almacenamiento si procede
+
+---
+
+## Conclusiones Generales
+
+### Capacidad del Sistema en Entorno Local
+- **Soporta 5 VUs concurrentes** sin degradación (p95 < 1s)
+- **Mantiene disponibilidad** bajo carga mayor (sin errores 5xx)
+- **Degradación de latencia** identificada por limitaciones de entorno (Docker Desktop local)
+
+### Cuellos de Botella Identificados
+1. **I/O de disco** durante uploads
+2. **Buffering de Nginx** con archivos grandes
+3. **Recursos limitados** del entorno local
+
+### Recomendaciones
+- **Optimizar streaming de uploads** en Nginx
+- **Evaluar uploads directos** a almacenamiento externo (S3)
+- **Ejecutar pruebas en entorno cloud** con más recursos
+
+---
+
+## Evidencias Gráficas
+
+### Prueba de Sanidad
+![Sanidad Test](https://github.com/user-attachments/assets/eefef2e4-c6d0-4429-ad5d-183f67301bd4)
+
+### Prueba de Escalamiento
+![Escalamiento Test](https://github.com/user-attachments/assets/71ecefe3-2257-44d5-8117-14b3afec33f0)
+
+### Prueba Sostenida
+![Sostenida Test](https://github.com/user-attachments/assets/5e00ee5d-6436-4d54-97d4-371a0b11a4ed)
+
+---
+
+## Métricas Detalladas
+
+### Configuración de Pruebas
+- **Herramienta:** k6 (Grafana k6)
+- **Entorno:** Windows 11, Docker Desktop 4.x
+- **Recursos:** 8 cores CPU, 8 GB RAM, 50 GB disco
+- **Archivo de prueba:** testVideo.mp4 (~10 MB)
+
+### Criterios de Éxito/Fallo
+
+**Capacidad Máxima** - Mayor número de usuarios concurrentes que cumple:
+- ✅ **p95 de endpoints ≤ 1s** (criterio ideal)
+- ⚠️ **p95 de endpoints ≤ 5s** (criterio ajustado considerando procesamiento real)
+- ✅ **Errores (4xx evitables/5xx) ≤ 5%**
+- ✅ **Sin resets/timeouts anómalos ni throttling del almacenamiento**
+
+### Resultados por Prueba
+
+| Prueba | VUs | Duración | p95 | p99 | Errores | Estado |
+|--------|-----|----------|-----|-----|---------|--------|
+| Sanidad | 5 | 1 min | 786ms | <1s | 0% | ✅ |
+| Escalamiento | 100 | 8 min | >1s | >2s | <5% | ⚠️ |
+| Sostenida | 5 | 5 min | >1s | >2s | 0% | ⚠️ |
+
+---
+
+## Análisis de Degradación
+
+### Factores Limitantes Identificados
+
+1. **I/O de Disco**
+   - Escritura temporal de uploads grandes
+   - Saturación de disco durante múltiples uploads concurrentes
+   - Recomendación: Implementar streaming de uploads
+
+2. **Nginx Buffering**
+   - Buffers grandes en memoria para archivos de video
+   - Configuración no optimizada para uploads grandes
+   - Recomendación: Ajustar `client_max_body_size` y buffering
+
+3. **Recursos del Entorno**
+   - Docker Desktop con recursos limitados
+   - Competencia por recursos entre contenedores
+   - Recomendación: Ejecutar en entorno cloud con más recursos
+
+### Estrategias de Optimización
+
+**Corto Plazo:**
+- Optimizar configuración de Nginx para uploads
+- Ajustar timeouts y buffers
+- Implementar streaming de archivos
+
+**Mediano Plazo:**
+- Migrar a almacenamiento externo (S3)
+- Implementar uploads directos con pre-signed URLs
+- Optimizar procesamiento asíncrono
+
+**Largo Plazo:**
+- Ejecutar pruebas en entorno cloud
+- Implementar auto-scaling
+- Optimizar arquitectura para mayor throughput
+
+---
+
+## Próximos Pasos
+
+1. **Optimización Inmediata:**
+   - Revisar configuración de Nginx
+   - Implementar streaming de uploads
+   - Ajustar timeouts y buffers
+
+2. **Pruebas en Cloud:**
+   - Ejecutar mismas pruebas en AWS/GCP
+   - Comparar resultados con entorno local
+   - Identificar techo real del sistema
+
+3. **Monitoreo Continuo:**
+   - Implementar alertas de latencia
+   - Métricas de throughput en tiempo real
+   - Dashboard de capacidad del sistema
+
+---
+
+---
 ### Objetivos Cumplidos
 
 ✅ Diseñar e implementar una API RESTful escalable y segura para la gestión de usuarios y recursos
