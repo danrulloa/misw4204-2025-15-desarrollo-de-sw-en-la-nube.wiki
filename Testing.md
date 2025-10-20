@@ -288,14 +288,3 @@ El comando `pytest --cov-fail-under=80` falla si la cobertura es menor al 80%.
 - Middleware de autenticación (complejidad de testing con dependencias)
 
 Ver configuración completa en `auth_service/.coveragerc`
-
----
-
-## Recursos Adicionales
-
-- [Colección Postman](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/tree/main/collections)
-- [Documentación Swagger - API Core](http://localhost:8080/api/docs)
-- [Documentación Swagger - Auth Service](http://localhost:8080/auth/docs)
-- [Newman Documentation](https://learning.postman.com/docs/running-collections/using-newman-cli/command-line-integration-with-newman/)
-- [Pytest Documentation](https://docs.pytest.org/)
-```
