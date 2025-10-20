@@ -120,8 +120,7 @@ El sistema está construido con una arquitectura de microservicios que garantiza
 
 ### Pruebas de Carga
 - [Plan de Pruebas](Pruebas-Plan) - Objetivos y escenarios
-- [Escenario 1: Capa Web](Pruebas-Escenario-1) - Usuarios concurrentes y throughput
-- [Escenario 2: Worker](Pruebas-Escenario-2) - Capacidad de procesamiento
+- [Escenario 1: Capa Web](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/wiki/Pruebas-Plan#an%C3%A1lisis-de-resultados) - Usuarios concurrentes y throughput
 
 ### Entregas
 - [Entrega 1](Entrega-1) - API REST y Procesamiento Asíncrono
