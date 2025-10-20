@@ -159,17 +159,6 @@ El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principa
 
 ---
 
-## Métricas y Análisis Numérico (ejemplos)
-- Para cada prueba se debe recopilar:
-  - Conteo total de requests (`http_reqs`)
-  - RPS promedio
-  - `http_req_duration` percentiles p90, p95
-  - Porcentaje de fallos (`http_req_failed`)
-  - Uso de CPU y Memoria del contenedor `anb_api`
-  - I/O y uso de disco del host (Task Manager o herramientas de monitoreo)
-
----
-
 ## Conclusiones Generales
 
 - En el entorno local con Docker Desktop la API de uploads mantiene comportamiento correcto a baja concurrencia (5 VUs) con p95 < 1s.
