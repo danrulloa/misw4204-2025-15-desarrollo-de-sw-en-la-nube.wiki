@@ -93,35 +93,6 @@ Cada request incluye tests que validan:
 
 ---
 
-## Uso con Newman CLI
-
-### Instalación
-
-```bash
-npm install -g newman
-```
-
-### Ejecutar la Colección
-
-**Comando básico:**
-```bash
-newman run ANB_Basketball_API.postman_collection.json \
-  -e ANB_Basketball_API.postman_environment.json
-```
-
-**Con reportes HTML:**
-```bash
-# Instalar reporter HTML
-npm install -g newman-reporter-htmlextra
-
-# Ejecutar con reporte
-newman run ANB_Basketball_API.postman_collection.json \
-  -e ANB_Basketball_API.postman_environment.json \
-  --reporters cli,htmlextra
-```
-
----
-
 ## Pruebas Unitarias
 
 ### API Core
