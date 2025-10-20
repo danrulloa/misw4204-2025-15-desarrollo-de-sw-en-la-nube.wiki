@@ -7,6 +7,7 @@ Análisis de capacidad del sistema ANB Rising Stars Showcase para determinar la 
 ## Objetivo
 
 Ejecutar escenarios de prueba que permitan medir la capacidad máxima que pueden soportar algunos componentes del sistema. El resultado se expresa en este documento de análisis de capacidad con el que se simula el acceso, la carga, el estrés y la utilización de la aplicación.
+
 ---
 
 ## Infraestructura para Ejecución de Pruebas
