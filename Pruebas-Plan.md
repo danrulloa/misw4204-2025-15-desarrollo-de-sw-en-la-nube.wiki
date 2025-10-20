@@ -48,13 +48,6 @@ El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principa
 - **Objetivo:** Validar que todo responde y la telemetría está activa
 - **Configuración:** 5 usuarios durante 1 minuto
 - **Script:** `K6/1sanidad.js`
-- **Comando:**
-  ```bash
-  k6 run K6/1sanidad.js \
-    -e BASE_URL=http://localhost:8080 \
-    -e FILE_PATH=K6/testVideo.mp4 \
-    -e ACCESS_TOKEN=<your-token>
-  ```
 
 **2. Escalamiento Rápido (Ramp)**
 - **Objetivo:** Observar degradación al aumentar usuarios
@@ -63,14 +56,6 @@ El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principa
   - Mantener 5 minutos
   - Repetir con X creciente: 100 → 200 → 300
 - **Script:** `K6/2escalamiento.js`
-- **Comando:**
-  ```bash
-  # Con 100 VUs (editar target en el script para 200 o 300)
-  k6 run K6/2escalamiento.js \
-    -e BASE_URL=http://localhost:8080 \
-    -e FILE_PATH=K6/testVideo.mp4 \
-    -e ACCESS_TOKEN=<your-token>
-  ```
 
 **3. Sostenida Corta**
 - **Objetivo:** Confirmar estabilidad bajo carga constante
@@ -78,13 +63,6 @@ El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principa
   - Ejecutar 5 minutos en el 80% de X (mejor nivel previo sin degradación)
   - Por ejemplo: 80 VUs si 100 fue el máximo sin degradación
 - **Script:** `K6/3sostenidaCorta.js` (ajustar VUs según resultados previos)
-- **Comando:**
-  ```bash
-  k6 run K6/3sostenidaCorta.js \
-    -e BASE_URL=http://localhost:8080 \
-    -e FILE_PATH=K6/testVideo.mp4 \
-    -e ACCESS_TOKEN=<your-token>
-  ```
 
 #### Criterios de Éxito/Fallo
 
