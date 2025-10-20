@@ -129,13 +129,12 @@ El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principa
 - Análisis:
   - En este entorno (máquina local con Docker Desktop y recursos limitados) la API comienza a degradarse cuando se incrementan los VUs más allá de ~5 concurrentes.
   - Aunque el throughput sube, el p95 crece y supera el umbral estricto de 1s, indicando que la API no mantiene el SLO bajo esa carga.
-  - Probablemente los factores limitantes son CPU, I/O de disco (escritura temporal de uploads) o configuración de Nginx/proxy buffering. Revisar uso de CPU y disco en Task Manager durante la prueba para identificar cuello de botella.
+  - Probablemente los factores limitantes son I/O de disco (escritura temporal de uploads) o configuración de Nginx/proxy buffering. Revisar uso de disco en Task Manager durante la prueba para identificar cuello de botella.
 - Conclusión:
   - Solo soportamos 5 VUs sin degradación significativa en latencia en este entorno. Por encima de ese nivel la latencia p95 ya supera 1s.
 - Recomendaciones:
   - Investigar y optimizar:
     - Nginx: streaming y proxy buffering para evitar grandes buffers en memoria.
-    - Worker y almacenamiento: confirmar si el sistema backend (almacenamiento o worker) se convierte en cuello de botella.
     - Aumentar recursos (CPU/RAM) o ejecutar la prueba en infraestructura con más capacidad para evaluar un techo real.
 
 
@@ -164,25 +163,10 @@ El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principa
 - Para cada prueba se debe recopilar:
   - Conteo total de requests (`http_reqs`)
   - RPS promedio
-  - `http_req_duration` percentiles p50, p95, p99
+  - `http_req_duration` percentiles p90, p95
   - Porcentaje de fallos (`http_req_failed`)
   - Uso de CPU y Memoria del contenedor `anb_api`
   - I/O y uso de disco del host (Task Manager o herramientas de monitoreo)
-- Ejemplo rápido (sanidad):
-  - Requests totales: 1629
-  - p95 (k6): 786 ms
-  - Errores: 0%
-
----
-
-## Documentación de Resultados
-
-- Todos los resultados se documentarán en la Wiki del repo en la sección correspondiente.
-- Para cada ejecución incluir:
-  - Comando exacto ejecutado
-  - Output del k6 (resumen y raw si es necesario)
-  - Captura del panel de Grafana con la consulta usada (PromQL)
-  - Observaciones y la versión de la imagen/commit utilizada
 
 ---
 
