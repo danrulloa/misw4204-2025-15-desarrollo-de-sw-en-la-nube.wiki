@@ -1,6 +1,4 @@
-# Reporte de Calidad de Código
-
-Análisis de calidad del código utilizando pytest, coverage y métricas de testing automatizado.
+No logramos implementar a tiempo Sonarqube para el proyecto y la Entrega 1. Por esto presentamos un análisis de calidad del código utilizando pytest, coverage y métricas de testing automatizado.
 
 ---
 
