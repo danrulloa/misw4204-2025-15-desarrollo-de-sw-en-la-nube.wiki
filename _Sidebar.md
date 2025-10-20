@@ -20,8 +20,6 @@
 
 **Pruebas de Carga**
 - [Plan de Pruebas](Pruebas-Plan)
-- [Escenario 1: Capa Web](Pruebas-Escenario-1)
-- [Escenario 2: Worker](Pruebas-Escenario-2)
 
 **Entregas**
 - [Entrega 1](Entrega-1)
