@@ -205,6 +205,15 @@ La primera entrega del proyecto comprende la implementación de una **API REST e
 
 ---
 
+## Video Procesado por la plataforma
+
+
+
+https://github.com/user-attachments/assets/144f50e0-9877-45b7-8999-a4d7bc71feb6
+
+
+---
+
 ## Documentación Completa
 
 Toda la documentación del proyecto está organizada en la **Wiki de GitHub**:
