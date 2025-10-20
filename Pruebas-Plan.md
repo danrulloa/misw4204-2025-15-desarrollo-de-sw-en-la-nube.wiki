@@ -135,7 +135,7 @@ El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principa
 > En esta sección se documenta y analiza la salida de las tres pruebas principales: Sanidad, Escalamiento Rápido y Sostenida Corta. Para cada prueba se incluye un resumen del comportamiento observados en k6 y en los paneles de Grafana, conclusiones y recomendaciones. Debajo de cada bloque hay espacio reservado para la imagen correspondiente.
 
 ### 1) Sanidad (Smoke Test)
-<img width="5119" height="2082" alt="sanidad" src="https://github.com/user-attachments/assets/eefef2e4-c6d0-4429-ad5d-183f67301bd4" />
+<img width="1000" height="407" alt="sanidad" src="https://github.com/user-attachments/assets/eefef2e4-c6d0-4429-ad5d-183f67301bd4" />
 
 
 - Resumen de ejecución:
@@ -153,7 +153,7 @@ El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principa
 ---
 
 ### 2) Escalamiento Rápido (Ramp)
-<img width="5119" height="2083" alt="escalamiento" src="https://github.com/user-attachments/assets/71ecefe3-2257-44d5-8117-14b3afec33f0" />
+<img width="1000" height="407" alt="escalamiento" src="https://github.com/user-attachments/assets/71ecefe3-2257-44d5-8117-14b3afec33f0" />
 
 
 - Resumen de ejecución:
@@ -176,7 +176,7 @@ El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principa
 ---
 
 ### 3) Sostenida Corta
-<img width="5119" height="2083" alt="sostenido" src="https://github.com/user-attachments/assets/5e00ee5d-6436-4d54-97d4-371a0b11a4ed" />
+<img width="1000" height="407" alt="sostenido" src="https://github.com/user-attachments/assets/5e00ee5d-6436-4d54-97d4-371a0b11a4ed" />
 
 
 - Resumen de ejecución:
