@@ -36,7 +36,7 @@ Ejecutar escenarios de prueba que permitan medir la capacidad máxima que pueden
 
 ## Escenarios de Prueba
 
-El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principales:
+El documento "Entrega 1 - Análisis de Capacidad" define dos escenarios principales, pero solo vamos a enfocarnos en el escenario 1 que habla de pruebas sobre el api.
 
 ### Escenario 1: Capacidad de la Capa Web (Usuarios Concurrentes)
 
