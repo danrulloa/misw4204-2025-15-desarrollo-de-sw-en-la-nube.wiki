@@ -1,5 +1,8 @@
 La primera entrega del proyecto comprende la implementación de una **API REST escalable con orquestación de tareas asíncronas** para el procesamiento de archivos de video. Esta entrega establece los fundamentos de la arquitectura de microservicios que se utilizará en las siguientes fases del proyecto.
 
+### [--> LINK AL VIDEO DE PRESENTACIÓN DE ENTREGA 1<--](https://uniandes-my.sharepoint.com/:v:/g/personal/d_ulloa_uniandes_edu_co/ETRwmvtwl1tOt-pavZMysVABmnp1PJcrCODj6w8N9bc8OA?e=vwvuGg)
+
+
 ### Objetivos Cumplidos
 
 ✅ Diseñar e implementar una API RESTful escalable y segura para la gestión de usuarios y recursos
@@ -616,7 +619,7 @@ docker compose down -v
 ### Repositorio y Releases
 
 - **[Repositorio GitHub](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube)** - Código fuente completo
-- **[Release v1.0.0](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/releases/tag/v1.0.0)** - Versión estable de Entrega 1
+- **[Release v1.0.0](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/releases/tag/1.0.0)** - Versión estable de Entrega 1
 - **[Wiki del Proyecto](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/wiki)** - Documentación completa
 
 ### Documentación Principal
@@ -629,13 +632,11 @@ docker compose down -v
 
 - **[Testing](Testing)** - Pruebas unitarias y Postman
 - **[Colecciones Postman](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/tree/main/collections)** - Tests automatizados de API
-- **[Reporte SonarQube](Arquitectura-SonarQube-Report)** - Análisis de calidad
 
 ### Pruebas de Carga
 
 - **[Plan de Pruebas](Pruebas-Plan)** - Plan de análisis de capacidad
 - **[Escenario 1](Pruebas-Escenario-1)** - Resultados de Capa Web
-- **[Escenario 2](Pruebas-Escenario-2)** - Resultados de Worker
 
 ---
 
