@@ -136,7 +136,7 @@ Ejemplos de consultas LogQL:
 
 ### RabbitMQ
 - Métricas nativas expuestas en puerto 15692
-- Management UI disponible en http://localhost:15672 (rabbit / rabbitpass)
+- Management UI disponible en http://localhost:8080/rabbitmq/ (rabbit / rabbitpass)
 
 ### Contenedores Docker
 - Métricas de todos los contenedores recolectadas por cAdvisor
