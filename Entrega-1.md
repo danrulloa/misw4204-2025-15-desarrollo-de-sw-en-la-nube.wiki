@@ -207,10 +207,7 @@ La primera entrega del proyecto comprende la implementación de una **API REST e
 
 ## Video Procesado por la plataforma
 
-
-
-https://github.com/user-attachments/assets/144f50e0-9877-45b7-8999-a4d7bc71feb6
-
+[Presentación Entrega 1 - Grupo 6](https://uniandes-my.sharepoint.com/:u:/g/personal/d_ulloa_uniandes_edu_co/EU1bOzFkardBo8GJ8toN0d0BlPrX4QIPdpUKGDAPgxF9pQ?e=rU1qhi)
 
 ---
 
