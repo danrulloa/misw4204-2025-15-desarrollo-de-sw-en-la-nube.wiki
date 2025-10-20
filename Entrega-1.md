@@ -200,9 +200,7 @@ La primera entrega del proyecto comprende la implementación de una **API REST e
 - Herramientas: k6, Prometheus, Grafana
 
 ✅ **Ejecución y resultados** - Métricas y análisis
-- [Escenario 1: Resultados](Pruebas-Escenario-1)
-- [Escenario 2: Resultados](Pruebas-Escenario-2)
-- Identificación de cuellos de botella
+- Los resultados estan en el mismo [Plan de Pruebas](Pruebas-Plan)
 - Propuestas de mejora y escalabilidad
 
 ---
