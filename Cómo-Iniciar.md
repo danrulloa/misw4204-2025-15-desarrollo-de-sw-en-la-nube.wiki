@@ -94,7 +94,7 @@ Una vez que todos los servicios estén corriendo, puedes acceder a:
 
 | Servicio | URL | Credenciales | Descripción |
 |----------|-----|--------------|-------------|
-| RabbitMQ Management | http://localhost:15672 | usuario: `rabbit`<br>contraseña: `rabbitpass` | Gestión de colas y mensajes |
+| RabbitMQ Management | http://localhost:8080/rabbitmq/ | usuario: `rabbit`<br>contraseña: `rabbitpass` | Gestión de colas y mensajes |
 | Grafana | http://localhost:8080/grafana/ | usuario: `admin`<br>contraseña: `admin` | Dashboards y visualización |
 | Prometheus |  | - | Métricas del sistema |
 | Jaeger UI (Tempo) |  | - | Distributed tracing |
@@ -275,7 +275,7 @@ docker compose up -d
    docker compose logs -f worker
    ```
 
-3. Verificar colas de RabbitMQ en http://localhost:15672
+3. Verificar colas de RabbitMQ en http://localhost:8080/rabbitmq/
    - Revisar que la cola `video_tasks` tenga consumers
    - Verificar mensajes en `video_dlq` (dead letter queue)
 
@@ -336,7 +336,7 @@ docker compose restart anb_api anb-auth-service
 
 ### RabbitMQ Management no accesible
 
-**Problema:** No puedes acceder a http://localhost:15672
+**Problema:** No puedes acceder a http://localhost:8080/rabbitmq/
 
 **Diagnóstico:**
 
