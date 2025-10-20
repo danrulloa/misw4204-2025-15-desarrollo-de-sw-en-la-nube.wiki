@@ -152,24 +152,3 @@ Los resultados detallados de la ejecución de pruebas se documentan en:
 
 ### Escenario 1: Capacidad de la Capa Web
 
-**Página:** [Pruebas-Escenario-1](Pruebas-Escenario-1)
-
-**Contenido:**
-- Resultados de pruebas con 100, 200, 300 VUs
-- Gráficos de latencia vs usuarios concurrentes
-- Curva de throughput (RPS)
-- Evidencias de cuellos de botella (screenshots de Grafana)
-- Análisis de degradación
-- Conclusiones y recomendaciones
-
-### Escenario 2: Rendimiento de la Capa Worker
-
-**Página:** [Pruebas-Escenario-2](Pruebas-Escenario-2)
-
-**Contenido:**
-- Tabla de capacidad por configuración (1/2/4 workers × 50/100 MB)
-- Gráficos de throughput (videos/min)
-- Tiempo medio de servicio
-- Análisis de saturación
-- Evidencias de cuellos de botella
-- Conclusiones y recomendaciones
