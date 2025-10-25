@@ -22,35 +22,60 @@ Notas del monorepo:
 
 ---
 
-## Estado por servicio (espacio para evidencias y próximos pasos)
-
-Agrega aquí una captura por servicio (imagen del tablero de Sonar o panel de calidad). Debajo de cada imagen, describe observaciones y acciones siguientes.
+## Estado por servicio
 
 ### API Service (core)
 
-![API Service - Sonar Status](./docs/sonar/api-service.png)
+<img width="1000" height="500" alt="core" src="https://github.com/user-attachments/assets/a29d6b1c-323f-40a1-a954-8098caf93d7f" />
 
-- Observaciones:
-  - 
-- Próximos pasos:
-  - 
+Estado: Quality Gate Passed
+
+* Coverage: 64.7% → aceptable, pero por debajo del umbral recomendado (80%).
+* Security: 1 issue crítico (High).
+* Maintainability: 2 issues menores.
+
+
+Próximos pasos:
+
+* Corregir el issue de seguridad prioritario.
+* Incrementar la cobertura de pruebas unitarias.
+* Revisar y resolver los 2 code smells menores.
+
+
+***
 
 ### Auth Service (auth_service)
 
-![Auth Service - Sonar Status](./docs/sonar/auth-service.png)
+<img width="1000" height="500" alt="auth" src="https://github.com/user-attachments/assets/34ec115d-3a84-40ae-b6c0-7a8fea09228a" />
 
-- Observaciones:
-  - 
-- Próximos pasos:
-  - 
+Estado: Quality Gate Passed
+
+* Coverage: 49.2% → bajo, requiere refuerzo.
+* Security: Sin issues
+* Maintainability: 2 issues leves.
+
+Próximos pasos:
+
+* Aumentar la cobertura de pruebas unitarias, especialmente en autenticación y validación.
+* Revisar los 2 code smells para mejorar mantenibilidad y legibilidad del código.
+
+
+***
+
+
 
 ### Worker Service (worker)
 
-![Worker Service - Sonar Status](./docs/sonar/worker-service.png)
+<img width="1000" height="500" alt="worker" src="https://github.com/user-attachments/assets/1e1dcd56-45bb-4fe0-a8c3-d3b66e1e532f" />
 
-- Observaciones:
-  - 
-- Próximos pasos:
-  - 
+Estado: Quality Gate Passed
 
-***
+* Coverage: 83.4% → buen nivel.
+* Security: 1 issue crítico.
+* Maintainability: 14 issues (mayoría menores).
+
+Próximos pasos:
+
+* Resolver el issue de seguridad de forma prioritaria.
+* Clasificar y atender los issues de mantenibilidad de alta y media prioridad.
+* Mantener el nivel actual de cobertura.
