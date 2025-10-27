@@ -48,3 +48,6 @@ p95: 3.01 s → nuevamente sobre el objetivo (<1s).
 
 Comentario:
 El sistema se mantuvo estable en el tiempo sin degradarse ni fallar, pero el tiempo de respuesta sigue alto y constante, lo que refuerza la hipótesis de que hay falta de optimización a nivel de código o configuración del proxy.
+
+
+
