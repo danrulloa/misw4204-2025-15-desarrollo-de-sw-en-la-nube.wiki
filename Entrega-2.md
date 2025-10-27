@@ -7,7 +7,7 @@ Services (AWS)
 https://github.com/user-attachments/assets/c203d400-e14c-472f-9f80-e2596d841c7d
 
 ---
-#Arquitectura
+# Arquitectura
 ### --> ¡¡OJO: PARA VER MEJOR los DIAGRAMA ES MEJOR ABRIR EN NUEVA PESTAÑA!!<--
 ## Diagrama de Despliegue
 
