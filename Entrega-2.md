@@ -1,9 +1,25 @@
+La segunda entrega del proyecto comprende la migración de la aplicación de la entrega 1 a la nube pública de Amazon Web
+Services (AWS)
 
+---
+### --> VIDEO DE PRESENTACIÓN DE ENTREGA 2<--
 
+https://github.com/user-attachments/assets/c203d400-e14c-472f-9f80-e2596d841c7d
 
+---
+#Arquitectura
+### --> ¡¡OJO: PARA VER MEJOR los DIAGRAMA ES MEJOR ABRIR EN NUEVA PESTAÑA!!<--
+## Diagrama de Despliegue
 
+<img width="4096" height="700" alt="DLZLSJ~2" src="https://github.com/user-attachments/assets/69306b90-567b-4f51-b017-aa9a9a8dcc25" />
 
+## Diagrama de Componentes
+<img width="1531" height="493" alt="componentes" src="https://github.com/user-attachments/assets/35e87e6e-4a70-47ba-964a-44e37856f721" />
 
+## Diagrama de Flujo
+<img width="871" height="799" alt="flujo" src="https://github.com/user-attachments/assets/085ddde4-86fd-48a5-b529-8622960901b5" />
+
+---
 
 # Resultado de las pruebas
 
