@@ -1,387 +1,227 @@
-## Guía completa para configurar y ejecutar el proyecto ANB Rising Stars Showcase en tu entorno local.
+# Cómo Iniciar
+
+Esta guía describe cómo iniciar el proyecto ANB Rising Stars Showcase en diferentes entornos según la entrega que desees ejecutar.
 
 ---
 
-## Prerrequisitos
+## Entrega 1: Docker Compose Local
 
-Antes de comenzar, asegúrate de tener instalado:
+### Prerrequisitos
 
-- **Docker Desktop** (o Docker Engine)
-  - **Docker Compose** v2 (incluido en Docker Desktop)
-- **Git** para clonar el repositorio
+- Docker Desktop (o Docker Engine + Docker Compose)
+- 8 GB RAM mínimo
+- 50 GB disco disponible
 
----
+### Instalación
 
-## Paso 1: Clonar el Repositorio
-
+1. Clonar el repositorio:
 ```bash
 git clone https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube.git
 cd misw4204-2025-15-desarrollo-de-sw-en-la-nube
 ```
 
----
-
-## Paso 2: Levantar los Servicios
-
-### Levantar todos los servicios
-
+2. Levantar todos los servicios:
 ```bash
 docker compose up -d
 ```
 
-Este comando levantará automáticamente:
-- API Principal (Core)
-- Servicio de Autenticación
-- Worker de Procesamiento
-- RabbitMQ
-- PostgreSQL (2 instancias)
-- Nginx
-- Stack de Observabilidad (Grafana, Prometheus, Loki, Tempo, etc.)
-
-### Verificar que los servicios estén corriendo
-
+3. Verificar estado:
 ```bash
 docker compose ps
 ```
 
-Deberías ver todos los servicios con estado `running` o `healthy`.
-
-### Verificar logs
-
-```bash
-# Ver logs de todos los servicios
-docker compose logs
-
-# Ver logs de un servicio específico
-docker compose logs -f anb_api
-docker compose logs -f worker
-docker compose logs -f rabbitmq
-```
-
----
-
-## Paso 3: Cargar Datos de Prueba (Opcional)
-
-Para facilitar pruebas, puedes cargar datos de ejemplo en la base de datos:
-
+4. Cargar datos de prueba (opcional):
 ```bash
 docker compose exec anb_api python seed_data.py
 ```
 
-Este script crea:
-- 5 videos de muestra en diferentes estados (uploaded, processing, processed, failed)
-- 21 votos distribuidos entre los videos
-- Usuarios de prueba con datos completos
+### Acceso a Servicios
 
-Para más información sobre los datos de prueba, consulta: [core/SEED_DATA.md](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/core/SEED_DATA.md)
+| Servicio | URL | Credenciales |
+|----------|-----|--------------|
+| Swagger API Principal | http://localhost:8080/api/docs | - |
+| Swagger Autenticación | http://localhost:8080/auth/docs | - |
+| RabbitMQ Management | http://localhost:15672 | rabbit / rabbitpass |
+| Grafana | http://localhost:8080/grafana/ | admin / admin |
 
----
-
-## Paso 4: Acceso a Servicios
-
-Una vez que todos los servicios estén corriendo, puedes acceder a:
-
-### Documentación de la API
-
-| Servicio | URL | Descripción |
-|----------|-----|-------------|
-| Swagger API core | http://localhost:8080/api/docs | Documentación interactiva de la API Core |
-| ReDoc API core | http://localhost:8080/api/redoc | Documentación alternativa de la API Core |
-| Swagger Autenticación | http://localhost:8080/auth/docs | Documentación del servicio de autenticación |
-| ReDoc Autenticación | http://localhost:8080/auth/redoc | Documentación alternativa de autenticación |
-
-### Herramientas de Monitoreo
-
-| Servicio | URL | Credenciales | Descripción |
-|----------|-----|--------------|-------------|
-| RabbitMQ Management | http://localhost:8080/rabbitmq/ | usuario: `rabbit`<br>contraseña: `rabbitpass` | Gestión de colas y mensajes |
-| Grafana | http://localhost:8080/grafana/ | usuario: `admin`<br>contraseña: `admin` | Dashboards y visualización |
-| Prometheus |  | - | Métricas del sistema |
-| Jaeger UI (Tempo) |  | - | Distributed tracing |
-
-Para más detalles sobre observabilidad, consulta: [Observabilidad](Observabilidad)
-
-### Endpoints de la API
-
-Todos los endpoints están documentados en Swagger UI. Principales rutas:
-
-**Autenticación:**
-- `POST /auth/api/v1/signup` - Registro de usuarios
-- `POST /auth/api/v1/login` - Inicio de sesión
-- `POST /auth/api/v1/refresh` - Refrescar token
-
-**Gestión de Videos (requieren autenticación):**
-- `POST /api/videos/upload` - Subir video
-- `GET /api/videos` - Listar mis videos
-- `GET /api/videos/{id}` - Detalle de video
-- `DELETE /api/videos/{id}` - Eliminar video
-
-**Endpoints Públicos:**
-- `GET /api/public/videos` - Listar videos públicos
-- `GET /api/public/videos/{id}` - Consultar video público
-- `POST /api/public/videos/{id}/vote` - Votar por video
-- `GET /api/public/rankings` - Ver rankings
-
-Para más información, consulta: [API Documentation](Arquitectura-API-Documentation)
-
----
-
-## Comandos Útiles
-
-### Detener los servicios
+### Comandos Útiles
 
 ```bash
-# Detener servicios (mantiene volúmenes)
+# Ver logs
+docker compose logs -f anb_api
+docker compose logs -f worker
+
+# Detener servicios
 docker compose down
 
-# Detener servicios y eliminar volúmenes (borra base de datos)
-docker compose down -v
-```
-
-### Reiniciar servicios
-
-```bash
-# Reiniciar todos los servicios
-docker compose restart
-
-# Reiniciar un servicio específico
-docker compose restart anb_api
-docker compose restart worker
-```
-
-### Reconstruir servicios
-
-Si realizas cambios en el código:
-
-```bash
-# Reconstruir y reiniciar servicios
-docker compose up -d --build
-
-# Forzar reconstrucción completa
+# Reconstruir servicios
 docker compose up -d --build --force-recreate
 ```
 
-### Ver logs en tiempo real
+---
 
+## Entrega 2: AWS EC2
+
+### Prerrequisitos
+
+- Cuenta AWS configurada
+- AWS CLI instalado y configurado
+- Terraform instalado
+- Docker Desktop (o Docker Engine) para desarrollo local
+- Credenciales de AWS Academy (si aplica)
+
+### Instalación
+
+1. Clonar el repositorio:
 ```bash
-# Logs de la API principal
-docker compose logs -f anb_api
-
-# Logs del servicio de autenticación
-docker compose logs -f anb-auth-service
-
-# Logs del worker
-docker compose logs -f worker
-
-# Logs de RabbitMQ
-docker compose logs -f rabbitmq
+git clone https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube.git
+cd misw4204-2025-15-desarrollo-de-sw-en-la-nube/infra
 ```
 
-### Ejecutar comandos dentro de contenedores
-
+2. Inicializar Terraform:
 ```bash
-# Shell en el contenedor de la API
-docker compose exec anb_api bash
+terraform init
+```
 
-# Shell en el contenedor del worker
-docker compose exec worker bash
+3. Planificar y aplicar infraestructura:
+```bash
+terraform apply -var="repo_branch=v2.0.0"
+# Confirmar con 'yes'
+```
 
-# Ejecutar script de datos de prueba
+4. Obtener DNS del Web Server (Nginx):
+```bash
+terraform output web_server_dns
+```
+
+5. Cargar datos de prueba (opcional, requiere SSH a la instancia Core):
+```bash
+ssh -i your-key.pem ubuntu@<core-instance-ip>
 docker compose exec anb_api python seed_data.py
 ```
 
-### Ver estado de los servicios
+### Acceso a Servicios
+
+| Servicio | URL | Credenciales |
+|----------|-----|--------------|
+| Swagger API Principal | `http://<web-server-dns>/api/docs` | - |
+| Swagger Autenticación | `http://<web-server-dns>/auth/docs` | - |
+| RabbitMQ Management | `http://<rabbitmq-instance-ip>:15672` | rabbit / rabbitpass |
+| Grafana | `http://<observability-instance-ip>:3000` | admin / admin |
+
+> **Nota:** Las IPs públicas de las instancias EC2 cambian cada vez que se levanta el sandbox de AWS Academy. Consultar las IPs actuales en la consola de AWS EC2 después del despliegue.
+
+### Comandos Útiles
 
 ```bash
-# Estado de todos los servicios
-docker compose ps
+# Ver outputs de Terraform
+terraform output
 
-# Estado detallado con recursos
-docker stats
-```
+# Destruir infraestructura
+terraform destroy
 
-### Inspeccionar colas de RabbitMQ
-
-```bash
-# Ver todas las colas y mensajes
-docker compose exec rabbitmq rabbitmqctl list_queues name messages consumers
-
-# Ver exchanges
-docker compose exec rabbitmq rabbitmqctl list_exchanges
-
-# Ver bindings
-docker compose exec rabbitmq rabbitmqctl list_bindings
+# Ver estado de instancias EC2
+aws ec2 describe-instances --filters "Name=tag:Name,Values=anb-*"
 ```
 
 ---
 
-## Troubleshooting
+## Entrega 3: AWS con Servicios Gestionados
 
-### Los servicios no levantan
+### Prerrequisitos
 
-**Problema:** `docker compose up` falla o los servicios no inician.
+- Cuenta AWS configurada
+- AWS CLI instalado y configurado
+- Terraform instalado
+- Docker Desktop (o Docker Engine) para desarrollo local
+- Credenciales de AWS Academy (temporales, requieren renovación)
 
-**Soluciones:**
+### Instalación
 
-1. Verificar logs detallados:
-   ```bash
-   docker compose logs
-   ```
-
-2. Reconstruir desde cero:
-   ```bash
-   docker compose down -v
-   docker compose up -d --build
-   ```
-
-3. Verificar que Docker Desktop esté corriendo
-
-4. Verificar espacio en disco:
-   ```bash
-   docker system df
-   ```
-
-### Puerto 8080 en uso
-
-**Problema:** El puerto 8080 ya está ocupado por otro servicio.
-
-**Solución:** Editar `compose.yaml` y cambiar el puerto de Nginx:
-
-```yaml
-nginx:
-  ports:
-    - "8081:80"  # Cambiar 8080 por otro puerto disponible
-```
-
-Luego reiniciar:
+1. Clonar el repositorio:
 ```bash
-docker compose down
-docker compose up -d
+git clone https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube.git
+cd misw4204-2025-15-desarrollo-de-sw-en-la-nube/infra
 ```
 
-### Videos no se procesan
-
-**Problema:** Los videos quedan en estado "processing" indefinidamente.
-
-**Diagnóstico:**
-
-1. Verificar que el worker está corriendo:
-   ```bash
-   docker compose ps worker
-   ```
-
-2. Ver logs del worker:
-   ```bash
-   docker compose logs -f worker
-   ```
-
-3. Verificar colas de RabbitMQ en http://localhost:8080/rabbitmq/
-   - Revisar que la cola `video_tasks` tenga consumers
-   - Verificar mensajes en `video_dlq` (dead letter queue)
-
-**Soluciones:**
-
-- Reiniciar el worker:
-  ```bash
-  docker compose restart worker
-  ```
-
-- Verificar conectividad con RabbitMQ:
-  ```bash
-  docker compose logs worker | grep -i rabbit
-  ```
-
-### Error de conexión a la base de datos
-
-**Problema:** La API no puede conectarse a PostgreSQL.
-
-**Diagnóstico:**
-
-1. Verificar que las bases de datos estén corriendo:
-   ```bash
-   docker compose ps anb-auth-db anb-core-db
-   ```
-
-2. Ver logs de las bases de datos:
-   ```bash
-   docker compose logs anb-auth-db
-   docker compose logs anb-core-db
-   ```
-
-**Solución:**
-
-Reiniciar los servicios de base de datos:
+2. Configurar credenciales AWS Academy:
 ```bash
-docker compose restart anb-auth-db anb-core-db
-docker compose restart anb_api anb-auth-service
+# Exportar credenciales temporales
+export AWS_ACCESS_KEY_ID="ASIA..."
+export AWS_SECRET_ACCESS_KEY="..."
+export AWS_SESSION_TOKEN="..."
+export AWS_REGION="us-east-1"
 ```
 
-### Servicios consumen mucha memoria
+3. Crear archivo `terraform.tfvars`:
+```hcl
+rds_password = "tu_password_segura_aqui"
+```
 
-**Problema:** Docker consume mucha RAM.
-
-**Soluciones:**
-
-1. Verificar consumo de recursos:
-   ```bash
-   docker stats
-   ```
-
-2. Detener servicios de observabilidad si no los necesitas:
-   ```bash
-   docker compose stop grafana prometheus loki tempo promtail
-   ```
-
-3. Ajustar límites de memoria en `compose.yaml` si es necesario
-
-### RabbitMQ Management no accesible
-
-**Problema:** No puedes acceder a http://localhost:8080/rabbitmq/
-
-**Diagnóstico:**
-
-1. Verificar que RabbitMQ está corriendo:
-   ```bash
-   docker compose ps rabbitmq
-   ```
-
-2. Verificar que el plugin de management está habilitado:
-   ```bash
-   docker compose exec rabbitmq rabbitmq-plugins list
-   ```
-
-**Solución:**
-
-Reiniciar RabbitMQ:
+4. Inicializar Terraform:
 ```bash
-docker compose restart rabbitmq
+terraform init
 ```
 
-### Limpiar todo y empezar de cero
+5. Planificar y aplicar infraestructura:
+```bash
+terraform apply -var="repo_branch=develop"
+# Confirmar con 'yes'
+```
 
-Si experimentas problemas persistentes:
+6. Obtener DNS del ALB:
+```bash
+terraform output alb_dns_name
+```
+
+7. Cargar datos de prueba (opcional, requiere SSH a una instancia Core del ASG):
+```bash
+# Obtener IP de una instancia del ASG
+aws ec2 describe-instances --filters "Name=tag:Name,Values=anb-core-*" --query "Reservations[].Instances[?State.Name=='running'].PublicIpAddress" --output text
+
+# Conectarse por SSH
+ssh -i your-key.pem ubuntu@<core-instance-ip>
+docker compose exec anb_api python seed_data.py
+```
+
+### Acceso a Servicios
+
+| Servicio | URL | Credenciales |
+|----------|-----|--------------|
+| Swagger API Principal | `http://<alb-dns-name>/api/docs` | - |
+| Swagger Autenticación | `http://<alb-dns-name>/auth/docs` | - |
+| RabbitMQ Management | `http://<alb-dns-name>/rabbitmq` | rabbit / rabbitpass |
+| Grafana | `http://<alb-dns-name>/grafana` | admin / admin |
+
+### Comandos Útiles
 
 ```bash
-# Detener y eliminar todo (contenedores, volúmenes, redes)
-docker compose down -v
+# Ver outputs de Terraform
+terraform output
 
-# Limpiar imágenes huérfanas
-docker image prune -a
+# Ver estado del ASG
+aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names anb-core-asg
 
-# Limpiar volúmenes huérfanos
-docker volume prune
+# Ver instancias del ASG
+aws ec2 describe-instances --filters "Name=tag:aws:autoscaling:groupName,Values=anb-core-asg"
 
-# Levantar de nuevo
-docker compose up -d --build
+# Ver métricas de CloudWatch
+aws cloudwatch get-metric-statistics --namespace AWS/EC2 --metric-name CPUUtilization --dimensions Name=AutoScalingGroupName,Value=anb-core-asg --start-time 2025-11-08T00:00:00Z --end-time 2025-11-08T23:59:59Z --period 3600 --statistics Average
+
+# Destruir infraestructura
+terraform destroy
 ```
+
+---
+## Enlaces Relacionados
+
+* [Entrega 1](Entrega-1) - Detalles de la implementación local
+* [Entrega 2](Entrega-2) - Detalles del despliegue en AWS EC2
+* [Entrega 3](Entrega-3) - Detalles de la escalabilidad automática
+* [Observabilidad](Observabilidad) - Stack de monitoreo
+* [Testing](Testing) - Pruebas unitarias y Postman
+
 ---
 
-## Próximos Pasos
+**Última actualización:** Noviembre 2025
 
-Una vez que tengas el sistema corriendo:
-
-1. Explora la documentación de la API en Swagger: http://localhost:8080/api/docs
-2. Prueba los endpoints con la [Colección Postman](Testing)
-3. Revisa los dashboards de [Observabilidad](Observabilidad)
-4. Consulta la [Arquitectura](Arquitectura-Descripción) para entender el sistema
-```
