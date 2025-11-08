@@ -24,6 +24,7 @@
 * [Plan de Pruebas](Pruebas-Plan)
 * [Escenario 1: Capa Web](Pruebas-Escenario-1)
 * [Escenario 2: Worker](Pruebas-Escenario-2)
+* [Análisis de Resultados](Pruebas-Analisis-de-Resultados)
 
 ---
 
