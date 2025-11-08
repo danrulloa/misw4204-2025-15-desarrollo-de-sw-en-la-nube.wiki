@@ -1,459 +1,416 @@
-# Arquitectura - Documentación de API
+# Documentación de API
 
-Documentación completa de los endpoints REST disponibles en el sistema ANB Rising Stars Showcase.
+Esta página describe los endpoints de la API REST del sistema ANB Rising Stars Showcase. La API está documentada con OpenAPI/Swagger y está disponible en `/api/docs` y `/auth/docs` cuando el sistema está en ejecución.
 
 ---
 
-## Información General
+## Descripción General
 
 El sistema expone dos APIs principales:
 
-- **Core API** (`/api/*`): Endpoints para gestión de videos y consultas públicas
-- **Auth Service** (`/auth/api/v1/*`): Endpoints de autenticación y gestión de usuarios
+1. **Core API** (`/api/*`): Gestión de videos, usuarios y votaciones
+2. **Auth Service** (`/auth/api/v1/*`): Autenticación y autorización
 
-Todas las APIs están implementadas con **FastAPI** y generan documentación automática con **OpenAPI/Swagger**.
-
----
-
-## Acceso a la Documentación Interactiva
-
-### Core API
-- **Swagger UI:** http://localhost:8080/api/docs
-- **ReDoc:** http://localhost:8080/api/redoc
-- **OpenAPI JSON:** http://localhost:8080/api/openapi.json
-
-### Auth Service
-- **Swagger UI:** http://localhost:8080/auth/docs
-- **ReDoc:** http://localhost:8080/auth/redoc
-- **OpenAPI JSON:** http://localhost:8080/auth/openapi.json
+Ambas APIs están documentadas con OpenAPI 3.0 y pueden explorarse mediante Swagger UI.
 
 ---
 
-## Autenticación
+## Core API
 
-Los endpoints protegidos requieren un token JWT en el header `Authorization`:
+Base URL: `http://<host>/api`
+
+### Autenticación
+
+Todas las peticiones a endpoints protegidos requieren un token JWT en el header `Authorization`:
 
 ```
-Authorization: Bearer <access_token>
+Authorization: Bearer <token>
 ```
 
-**Obtención del token:**
-1. Registrarse con `POST /auth/api/v1/signup`
-2. Autenticarse con `POST /auth/api/v1/login`
-3. Usar el `access_token` retornado en las peticiones
+### Endpoints de Videos
 
-**Renovación del token:**
-- Usar `POST /auth/api/v1/refresh` con el `refresh_token` para obtener un nuevo `access_token`
+#### POST /api/videos/upload
 
----
+Sube un video nuevo para procesamiento.
 
-## Auth Service Endpoints
+**Headers:**
+- `Authorization: Bearer <token>` (requerido)
+- `Content-Type: multipart/form-data`
 
-### POST /auth/api/v1/signup
+**Body (form-data):**
+- `file`: Archivo de video (MP4, AVI, MKV)
+- `title`: Título del video (opcional)
 
-**Descripción:** Registra un nuevo jugador en el sistema
-
-**Autenticación:** No requerida
-
-**Request Body:**
+**Respuesta 201:**
 ```json
 {
-  "first_name": "string",
-  "last_name": "string",
-  "email": "user@example.com",
-  "password1": "string",
-  "password2": "string",
-  "city": "string",
-  "country": "string"
+  "id": "uuid",
+  "title": "Video Title",
+  "status": "uploaded",
+  "created_at": "2025-11-08T10:00:00Z"
 }
 ```
 
-**Validaciones:**
-- Las contraseñas deben coincidir
-- Contraseña mínimo 8 caracteres
-- Email debe ser válido
+**Errores:**
+- `401`: No autenticado
+- `400`: Archivo inválido o formato no soportado
+- `413`: Archivo demasiado grande
 
-**Respuesta exitosa (201):**
-```json
-{
-  "email": "user@example.com",
-  "message": "Usuario creado exitosamente",
-  "user_id": "uuid"
-}
-```
+#### GET /api/videos
 
-**Errores posibles:**
-- `400`: Contraseñas no coinciden o validación fallida
-- `409`: Email ya registrado
+Lista los videos del usuario autenticado.
 
----
-
-### POST /auth/api/v1/login
-
-**Descripción:** Autentica un usuario y retorna tokens de acceso
-
-**Autenticación:** No requerida
-
-**Request Body (form-data):**
-```
-username: user@example.com
-password: string
-```
-
-**Respuesta exitosa (200):**
-```json
-{
-  "access_token": "eyJ0eXAiOiJKV1QiLCJhbGc...",
-  "expires_in_access": "2025-03-15T15:30:00",
-  "refresh_token": "eyJ0eXAiOiJKV1QiLCJhbGc...",
-  "expires_in_refresh": "2025-03-22T14:30:00",
-  "token_type": "Bearer"
-}
-```
-
-**Payload del access_token:**
-```json
-{
-  "sub": "user@example.com",
-  "user_id": "uuid",
-  "tenant_id": "tenant_uuid",
-  "permissions": ["permission1", "permission2"],
-  "first_name": "string",
-  "last_name": "string",
-  "city": "string",
-  "exp": 1234567890,
-  "iat": 1234567890
-}
-```
-
-**Errores posibles:**
-- `401`: Credenciales inválidas
-
----
-
-### POST /auth/api/v1/refresh
-
-**Descripción:** Genera un nuevo access_token usando un refresh_token válido
-
-**Autenticación:** No requerida (usa refresh_token)
-
-**Request Body:**
-```json
-{
-  "refresh_token": "eyJ0eXAiOiJKV1QiLCJhbGc..."
-}
-```
-
-**Respuesta exitosa (200):**
-```json
-{
-  "access_token": "eyJ0eXAiOiJKV1QiLCJhbGc...",
-  "expires_in": "2025-03-15T15:30:00",
-  "token_type": "Bearer"
-}
-```
-
-**Errores posibles:**
-- `401`: Refresh token inválido o sesión no encontrada
-
----
-
-### GET /auth/api/v1/status
-
-**Descripción:** Verifica el estado del servicio de autenticación
-
-**Autenticación:** No requerida
-
-**Respuesta exitosa (200):**
-```json
-{
-  "status": "ok",
-  "message": "Auth service is running 🚀"
-}
-```
-
----
-
-## Core API - Endpoints Autenticados
-
-### POST /api/videos/upload
-
-**Descripción:** Subir un nuevo video para procesamiento
-
-**Autenticación:** Requerida (JWT Bearer Token)
-
-**Request (multipart/form-data):**
-- `video_file`: Archivo de video (File)
-- `title`: Título del video (string)
-
-**Validaciones:**
-- Formatos permitidos: MP4, AVI, MOV
-- Tamaño máximo: 100 MB
-- Duración mínima: 20 segundos
-- Duración máxima: 60 segundos
-
-**Respuesta exitosa (201):**
-```json
-{
-  "message": "Video subido correctamente. Procesamiento en curso.",
-  "video_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "task_id": "req-abc123def456"
-}
-```
-
-**Headers de respuesta:**
-- `Location`: /api/videos/{video_id}
-
-**Errores posibles:**
-- `400`: Formato no permitido
-- `401`: Token inválido o expirado
-- `413`: Archivo supera el tamaño máximo
-- `502`: No se pudo encolar el procesamiento
-
----
-
-### GET /api/videos
-
-**Descripción:** Lista los videos del usuario autenticado
-
-**Autenticación:** Requerida (JWT Bearer Token)
+**Headers:**
+- `Authorization: Bearer <token>` (requerido)
 
 **Query Parameters:**
-- `limit`: Número máximo de resultados (default: 20)
-- `offset`: Número de resultados a saltar (default: 0)
+- `status`: Filtrar por estado (uploaded, processing, completed, failed)
+- `limit`: Número de resultados (default: 10)
+- `offset`: Offset para paginación (default: 0)
 
-**Respuesta exitosa (200):**
-```json
-[
-  {
-    "video_id": "uuid",
-    "title": "Mi mejor tiro de 3",
-    "status": "processed",
-    "uploaded_at": "2025-03-10T14:30:00",
-    "processed_at": "2025-03-10T14:35:00",
-    "processed_url": null
-  }
-]
-```
-
-**Estados posibles del video:**
-- `uploaded`: Video subido, pendiente de procesamiento
-- `processing`: Video en procesamiento
-- `processed`: Video procesado y listo
-- `failed`: Error en el procesamiento
-
-**Errores posibles:**
-- `401`: Token inválido o expirado
-
----
-
-### GET /api/videos/{video_id}
-
-**Descripción:** Consulta el detalle de un video propio
-
-**Autenticación:** Requerida (JWT Bearer Token)
-
-**Path Parameters:**
-- `video_id`: UUID del video
-
-**Respuesta exitosa (200):**
+**Respuesta 200:**
 ```json
 {
-  "video_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "title": "Tiros de tres en movimiento",
-  "status": "processed",
-  "uploaded_at": "2025-03-15T14:22:00",
-  "processed_at": "2025-03-15T15:10:00",
-  "original_url": null,
-  "processed_url": null,
-  "votes": 0
+  "videos": [
+    {
+      "id": "uuid",
+      "title": "Video Title",
+      "status": "completed",
+      "duration_seconds": 30,
+      "created_at": "2025-11-08T10:00:00Z"
+    }
+  ],
+  "total": 10,
+  "limit": 10,
+  "offset": 0
 }
 ```
 
-**Errores posibles:**
-- `401`: Token inválido o expirado
-- `403`: El video no pertenece al usuario
-- `404`: Video no encontrado
+#### GET /api/videos/{video_id}
 
----
+Obtiene detalles de un video específico.
 
-### DELETE /api/videos/{video_id}
+**Headers:**
+- `Authorization: Bearer <token>` (requerido)
 
-**Descripción:** Elimina un video propio (solo si no está procesado)
-
-**Autenticación:** Requerida (JWT Bearer Token)
-
-**Path Parameters:**
-- `video_id`: UUID del video
-
-**Respuesta exitosa (200):**
+**Respuesta 200:**
 ```json
 {
-  "message": "El video ha sido eliminado exitosamente.",
-  "video_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  "id": "uuid",
+  "title": "Video Title",
+  "status": "completed",
+  "duration_seconds": 30,
+  "file_size_mb": 5.2,
+  "processed_at": "2025-11-08T10:05:00Z",
+  "created_at": "2025-11-08T10:00:00Z"
 }
 ```
 
-**Restricciones:**
-- No se pueden eliminar videos con `status=processed`
-
-**Errores posibles:**
-- `400`: El video ya está listo para votación
-- `401`: Token inválido o expirado
-- `403`: El video no pertenece al usuario
+**Errores:**
 - `404`: Video no encontrado
+- `403`: No autorizado para ver este video
+
+#### DELETE /api/videos/{video_id}
+
+Elimina un video y sus archivos asociados.
+
+**Headers:**
+- `Authorization: Bearer <token>` (requerido)
+
+**Respuesta 204:** Sin contenido
+
+**Errores:**
+- `404`: Video no encontrado
+- `403`: No autorizado para eliminar este video
 
 ---
 
-## Core API - Endpoints Públicos
+### Endpoints Públicos
 
-### GET /api/public/videos
+#### GET /api/public/videos
 
-**Descripción:** Lista todos los videos procesados disponibles para votación
-
-**Autenticación:** No requerida
+Lista videos procesados disponibles para votación (público).
 
 **Query Parameters:**
-- `city`: Filtrar por ciudad (opcional)
-- `limit`: Número máximo de resultados (default: 50, max: 100)
-- `offset`: Número de resultados a saltar (default: 0)
+- `city`: Filtrar por ciudad
+- `limit`: Número de resultados (default: 10)
+- `offset`: Offset para paginación (default: 0)
 
-**Estado actual:** `501 NOT_IMPLEMENTED` - Endpoint planificado para entregas futuras
-
-**Respuesta planificada (200):**
+**Respuesta 200:**
 ```json
-[
-  {
-    "video_id": "uuid",
-    "title": "Tiros de tres en movimiento",
-    "player_name": "Pedro López",
-    "city": "Bogotá",
-    "processed_url": null,
-    "votes": 125
-  }
-]
+{
+  "videos": [
+    {
+      "id": "uuid",
+      "title": "Video Title",
+      "player_name": "John Doe",
+      "player_city": "Bogotá",
+      "total_votes": 42,
+      "created_at": "2025-11-08T10:00:00Z"
+    }
+  ],
+  "total": 100,
+  "limit": 10,
+  "offset": 0
+}
 ```
 
----
+#### GET /api/public/videos/{video_id}
 
-### GET /api/public/videos/{video_id}
+Obtiene detalles de un video para visualización pública.
 
-**Descripción:** Obtiene el detalle de un video público específico
+**Respuesta 200:**
+```json
+{
+  "id": "uuid",
+  "title": "Video Title",
+  "player_name": "John Doe",
+  "player_city": "Bogotá",
+  "player_country": "Colombia",
+  "total_votes": 42,
+  "duration_seconds": 30,
+  "processed_url": "http://.../processed/video.mp4",
+  "created_at": "2025-11-08T10:00:00Z"
+}
+```
 
-**Autenticación:** No requerida
+#### POST /api/public/videos/{video_id}/vote
 
-**Path Parameters:**
-- `video_id`: UUID del video
+Vota por un video (público).
 
-**Respuesta exitosa (200):**
+**Body:**
+```json
+{
+  "voter_ip": "192.168.1.1"
+}
+```
+
+**Respuesta 201:**
 ```json
 {
   "video_id": "uuid",
-  "title": "Tiros de tres en movimiento",
-  "player_name": "Pedro López",
-  "city": "Bogotá",
-  "processed_url": null,
-  "votes": 125
+  "total_votes": 43,
+  "voted_at": "2025-11-08T10:10:00Z"
 }
 ```
 
-**Errores posibles:**
-- `404`: Video no encontrado o no está disponible públicamente
+**Errores:**
+- `400`: Ya se votó por este video desde esta IP
+- `404`: Video no encontrado o no procesado
 
----
+#### GET /api/public/rankings
 
-### POST /api/public/videos/{video_id}/vote
-
-**Descripción:** Permite a un usuario registrado votar por un video público
-
-**Autenticación:** Requerida (JWT Bearer Token)
-
-**Path Parameters:**
-- `video_id`: UUID del video
-
-**Estado actual:** `501 NOT_IMPLEMENTED` - Endpoint planificado para entregas futuras
-
-**Respuesta planificada (201):**
-```json
-{
-  "message": "Voto registrado exitosamente"
-}
-```
-
-**Restricciones planificadas:**
-- Solo se puede votar por videos con `status=processed`
-- Un usuario solo puede votar una vez por video (constraint único)
-
-**Errores planificados:**
-- `400`: Ya has votado por este video
-- `401`: Token inválido
-- `404`: Video no encontrado
-
----
-
-### GET /api/public/rankings
-
-**Descripción:** Obtiene el ranking de jugadores ordenado por número de votos
-
-**Autenticación:** No requerida
+Obtiene rankings de jugadores por ciudad.
 
 **Query Parameters:**
-- `city`: Filtrar ranking por ciudad (opcional)
-- `limit`: Número de posiciones a mostrar (default: 10, max: 100)
+- `city`: Ciudad para el ranking (requerido)
+- `limit`: Número de resultados (default: 10)
 
-**Estado actual:** `501 NOT_IMPLEMENTED` - Endpoint planificado para entregas futuras
-
-**Respuesta planificada (200):**
+**Respuesta 200:**
 ```json
 {
+  "city": "Bogotá",
   "rankings": [
     {
+      "player_name": "John Doe",
+      "total_votes": 150,
       "position": 1,
-      "username": "Pedro López",
-      "city": "Bogotá",
-      "votes": 1530
+      "videos_count": 3
     },
     {
+      "player_name": "Jane Smith",
+      "total_votes": 120,
       "position": 2,
-      "username": "Ana Martínez",
-      "city": "Medellín",
-      "votes": 1495
+      "videos_count": 2
     }
   ],
-  "total": 2
+  "updated_at": "2025-11-08T10:00:00Z"
 }
 ```
 
 ---
 
-## Core API - Health Checks
+## Auth Service
 
-### GET /api/
+Base URL: `http://<host>/auth/api/v1`
 
-**Descripción:** Información básica de la API
+### POST /auth/api/v1/signup
 
-**Autenticación:** No requerida
+Registra un nuevo usuario.
 
-**Respuesta (200):**
+**Body:**
 ```json
 {
-  "message": "ANB Rising Stars Showcase API",
-  "version": "v1",
-  "status": "running"
+  "email": "user@example.com",
+  "password": "securepassword",
+  "first_name": "John",
+  "last_name": "Doe",
+  "city": "Bogotá",
+  "country": "Colombia"
+}
+```
+
+**Respuesta 201:**
+```json
+{
+  "id": "uuid",
+  "email": "user@example.com",
+  "first_name": "John",
+  "last_name": "Doe",
+  "created_at": "2025-11-08T10:00:00Z"
+}
+```
+
+**Errores:**
+- `400`: Email ya registrado o datos inválidos
+- `422`: Error de validación
+
+### POST /auth/api/v1/login
+
+Inicia sesión y obtiene tokens JWT.
+
+**Body:**
+```json
+{
+  "email": "user@example.com",
+  "password": "securepassword"
+}
+```
+
+**Respuesta 200:**
+```json
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "bearer",
+  "expires_in": 86400
+}
+```
+
+**Errores:**
+- `401`: Credenciales inválidas
+- `404`: Usuario no encontrado
+
+### POST /auth/api/v1/refresh
+
+Renueva el access token usando el refresh token.
+
+**Body:**
+```json
+{
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
+**Respuesta 200:**
+```json
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "bearer",
+  "expires_in": 86400
+}
+```
+
+**Errores:**
+- `401`: Refresh token inválido o expirado
+
+### GET /auth/api/v1/me
+
+Obtiene información del usuario autenticado.
+
+**Headers:**
+- `Authorization: Bearer <token>` (requerido)
+
+**Respuesta 200:**
+```json
+{
+  "id": "uuid",
+  "email": "user@example.com",
+  "first_name": "John",
+  "last_name": "Doe",
+  "city": "Bogotá",
+  "country": "Colombia",
+  "created_at": "2025-11-08T10:00:00Z"
 }
 ```
 
 ---
 
-### GET /api/health
+## Códigos de Estado HTTP
 
-**Descripción:** Health check del servicio
+El sistema utiliza los siguientes códigos de estado HTTP:
 
-**Autenticación:** No requerida
+- `200 OK`: Petición exitosa
+- `201 Created`: Recurso creado exitosamente
+- `204 No Content`: Operación exitosa sin contenido de respuesta
+- `400 Bad Request`: Petición inválida
+- `401 Unauthorized`: No autenticado o token inválido
+- `403 Forbidden`: No autorizado para realizar la acción
+- `404 Not Found`: Recurso no encontrado
+- `413 Payload Too Large`: Archivo demasiado grande
+- `422 Unprocessable Entity`: Error de validación
+- `500 Internal Server Error`: Error interno del servidor
 
-**Respuesta (200):**
-```json
-{
-  "status": "healthy"
-}
-```
+---
+
+## Colección Postman
+
+Una colección completa de Postman está disponible en el repositorio:
+
+**Ubicación:** [`/collections/ANB_Basketball_API.postman_collection.json`](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/tree/main/collections)
+
+La colección incluye:
+- Todos los endpoints documentados
+- Variables de entorno configurables
+- Tests automatizados
+- Ejemplos de peticiones y respuestas
+
+Para más información sobre el uso de la colección, consulta [Testing](Testing).
+
+---
+
+## Swagger/OpenAPI
+
+La documentación interactiva de la API está disponible en:
+
+- **Core API**: `http://<host>/api/docs`
+- **Auth Service**: `http://<host>/auth/docs`
+
+Estas interfaces permiten:
+- Explorar todos los endpoints disponibles
+- Probar peticiones directamente desde el navegador
+- Ver esquemas de datos y validaciones
+- Descargar especificaciones OpenAPI
+
+---
+
+## Consideraciones de Uso
+
+### Límites de Tamaño
+
+- Tamaño máximo de archivo: 500 MB
+- Formatos soportados: MP4, AVI, MKV
+- Duración recomendada: 20-60 segundos
+
+### Autenticación
+
+- Los tokens JWT expiran después de 24 horas
+- Utiliza refresh tokens para renovar sesiones
+- Los tokens se invalidan al cerrar sesión
+
+### Rate Limiting
+
+Actualmente no se implementa rate limiting, pero se recomienda para producción.
+
+---
+
+## Enlaces Relacionados
+
+* [Arquitectura General](Arquitectura-General) - Descripción general del sistema
+* [Testing](Testing) - Guía de uso de Postman y pruebas
+* [Entrega 1](Entrega-1) - Implementación inicial de la API
+* [Entrega 3](Entrega-3) - API con escalabilidad automática
+
+---
+
+**Última actualización:** Noviembre 2025
