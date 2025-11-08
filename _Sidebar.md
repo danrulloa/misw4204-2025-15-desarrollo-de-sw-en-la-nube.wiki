@@ -1,31 +1,30 @@
-### ANB Rising Stars Showcase
+# Navegación
 
-**Navegación**
+## Inicio
 
-[Home](Home)
+* [Home](Home)
+* [Cómo Iniciar](Cómo-Iniciar)
+* [Observabilidad](Observabilidad)
+* [Testing](Testing)
 
-**Inicio**
-- [Cómo Iniciar](Cómo-Iniciar)
-- [Observabilidad](Observabilidad)
-- [Testing](Testing)
+## Arquitectura
 
-**Arquitectura**
-- [Descripción General](Arquitectura-Descripción)
-- [Modelo de Datos](Arquitectura-Modelo-de-Datos)
-- [Modelo de Despliegue](Arquitectura-Modelo-de-Despliegue)
-- [Diagrama de Componentes](Arquitectura-Diagrama-de-Componentes)
-- [Flujo de Proceso](Arquitectura-Flujo-de-Proceso)
-- [API Documentation](Arquitectura-API-Documentation)
-- [Reporte SonarQube](Arquitectura-SonarQube-Report)
+* [Arquitectura General](Arquitectura-General)
+* [Modelo de Datos](Arquitectura-Modelo-de-Datos)
+* [Documentación de API](Arquitectura-API-Documentation)
 
-**Pruebas de Carga**
-- [Plan de Pruebas](Pruebas-Plan)
+## Entregas
 
-**Entregas**
-- [Entrega 1](Entrega-1)
-- [Entrega 2](Entrega-2)
-- [Entrega 3](Entrega-3)
+* [Entrega 1](Entrega-1)
+* [Entrega 2](Entrega-2)
+* [Entrega 3](Entrega-3)
+
+## Pruebas de Carga
+
+* [Plan de Pruebas](Pruebas-Plan)
+* [Escenario 1: Capa Web](Pruebas-Escenario-1)
+* [Escenario 2: Worker](Pruebas-Escenario-2)
 
 ---
 
-[Repositorio GitHub](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube)
+**Repositorio GitHub:** [misw4204-2025-15-desarrollo-de-sw-en-la-nube](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube)
