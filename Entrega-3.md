@@ -14,25 +14,13 @@
 
 
 # Arquitectura de la Solución ANB Rising Stars Showcase en AWS
-
-**Fecha:** 2025-11-08
-**Autores:** Equipo de Desarrollo - Universidad de los Andes
-
 ---
 
-## Contexto
+## 1. Evolución Arquitectura
 
-ANB Rising Stars Showcase es una plataforma web diseñada para centralizar y procesar videos de baloncesto de jugadores emergentes. Esta tercera entrega presenta la migración completa de la arquitectura hacia Amazon Web Services (AWS), manteniendo la coherencia con los principios de diseño establecidos en entregas anteriores mientras se aprovechan las capacidades de escalabilidad, disponibilidad y observabilidad que ofrece la nube.
+### 1.1 Arquitectura Anterior
 
-La arquitectura actual implementa un sistema de microservicios distribuido en AWS que combina servicios gestionados con infraestructura personalizada sobre EC2. A diferencia de enfoques completamente serverless o basados en servicios gestionados como Amazon SQS, esta solución mantiene componentes críticos como RabbitMQ sobre EC2 para preservar las garantías de entrega AMQP y la integración nativa con Celery, evitando refactorizaciones profundas del código de procesamiento de tareas.
-
----
-
-## 1. Evolución Arquitectónica: De Local a la Nube
-
-### 1.1 Arquitectura Anterior (Entrega 2)
-
-La segunda entrega implementó una arquitectura completamente local basada en contenedores Docker, utilizando Docker Compose para orquestar todos los servicios. En esta configuración, Nginx actuaba como proxy reverso y balanceador de carga, dirigiendo las peticiones HTTP hacia instancias de la API construida con FastAPI. El procesamiento asíncrono de videos se realizaba mediante workers de Celery que consumían tareas desde un broker que podía ser RabbitMQ o Redis, dependiendo de la configuración.
+La anterior entrega implementó una arquitectura completamente local basada en contenedores Docker, utilizando Docker Compose para orquestar todos los servicios. En esta configuración, Nginx actuaba como proxy reverso y balanceador de carga, dirigiendo las peticiones HTTP hacia instancias de la API construida con FastAPI. El procesamiento asíncrono de videos se realizaba mediante workers de Celery que consumían tareas desde un broker que podía ser RabbitMQ o Redis, dependiendo de la configuración.
 
 La persistencia de datos se manejaba con PostgreSQL ejecutándose en un contenedor local, mientras que todos los archivos de video (tanto originales como procesados) se almacenaban en el sistema de archivos local del host. La observabilidad era limitada, dependiendo principalmente de logs locales con soporte opcional para Prometheus y Grafana cuando se requerían métricas más detalladas.
 
