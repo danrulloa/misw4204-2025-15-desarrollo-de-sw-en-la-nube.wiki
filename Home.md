@@ -4,17 +4,18 @@ Sistema de procesamiento de videos para la Asociación Nacional de Baloncesto (A
 
 **Curso:** MISW4204 - Desarrollo de Software en la Nube  
 **Universidad:** Universidad de los Andes  
+**Año:** 2025
 
 ---
 
 ## Equipo
 
-| Nombre | Correo Institucional |
-|--------|---------------------|
-| Daniel Ricardo Ulloa Ospina | d.ulloa@uniandes.edu.co |
-| David Cruz Vargas | da.cruz84@uniandes.edu.co |
-| Frans Taboada | f.taboada@uniandes.edu.co |
-| Nicolás Infante | n.infanter@uniandes.edu.co |
+| Nombre                      | Correo Institucional                                            |
+| --------------------------- | --------------------------------------------------------------- |
+| Daniel Ricardo Ulloa Ospina | [d.ulloa@uniandes.edu.co](mailto:d.ulloa@uniandes.edu.co)       |
+| David Cruz Vargas           | [da.cruz84@uniandes.edu.co](mailto:da.cruz84@uniandes.edu.co)   |
+| Frans Taboada               | [f.taboada@uniandes.edu.co](mailto:f.taboada@uniandes.edu.co)   |
+| Nicolás Infante             | [n.infanter@uniandes.edu.co](mailto:n.infanter@uniandes.edu.co) |
 
 ---
 
@@ -29,101 +30,89 @@ Como parte del proceso de preselección, los jugadores aficionados envían video
 ### Funcionalidades Principales
 
 **Para Jugadores:**
-- Registro en la plataforma con información personal (nombre, ciudad, país)
-- Carga de videos de habilidades (duración entre 20-60 segundos, calidad 1080p o superior)
-- Seguimiento del estado de procesamiento de sus videos
-- Consulta de votos recibidos y posición en rankings
+
+* Registro en la plataforma con información personal (nombre, ciudad, país)
+* Carga de videos de habilidades (duración entre 20-60 segundos, calidad 1080p o superior)
+* Seguimiento del estado de procesamiento de sus videos
+* Consulta de votos recibidos y posición en rankings
 
 **Procesamiento Automático:**
-- Recorte de videos a máximo 30 segundos
-- Normalización a resolución 720p con relación de aspecto 16:9
-- Eliminación de audio
-- Inclusión de cortinillas con el logo de la ANB (intro/outro)
-- Aplicación de marca de agua durante el video
-- Procesamiento asíncrono para no bloquear la experiencia del usuario
+
+* Recorte de videos a máximo 30 segundos
+* Normalización a resolución 720p con relación de aspecto 16:9
+* Eliminación de audio
+* Inclusión de cortinillas con el logo de la ANB (intro/outro)
+* Aplicación de marca de agua durante el video
+* Procesamiento asíncrono para no bloquear la experiencia del usuario
 
 **Para el Público:**
-- Visualización de videos procesados de jugadores
-- Sistema de votación (un voto por usuario por video)
-- Rankings dinámicos mostrando los jugadores más votados por ciudad
-- Filtros para explorar jugadores por región
 
-### Arquitectura del Sistema
+* Visualización de videos procesados de jugadores
+* Sistema de votación (un voto por usuario por video)
+* Rankings dinámicos mostrando los jugadores más votados por ciudad
+* Filtros para explorar jugadores por región
 
-El sistema está construido con una arquitectura de microservicios que garantiza escalabilidad, mantenibilidad y separación de responsabilidades:
+### Evolución del Proyecto
 
-**API Principal (Core):**
-- 9 endpoints RESTful documentados con OpenAPI/Swagger
-- Gestión de videos (upload, consulta, eliminación)
-- Endpoints públicos para votación y rankings
-- Autenticación y autorización con JWT
+Este proyecto ha evolucionado a lo largo de **3 entregas académicas**, cada una representando una versión diferente del sistema con mejoras en escalabilidad, infraestructura y servicios gestionados:
 
-**Servicio de Autenticación:**
-- Registro y login de usuarios
-- Generación de tokens JWT con refresh tokens
-- Validación de sesiones
-- Base de datos PostgreSQL dedicada
+**Entrega 1:** API REST y procesamiento asíncrono en ambiente local con Docker Compose. Implementación de microservicios, autenticación JWT, procesamiento de videos con Celery y RabbitMQ, y stack de observabilidad completo.
 
-**Worker de Procesamiento:**
-- Procesamiento asíncrono de videos con Celery
-- Transformación de videos con FFmpeg
-- Actualización automática de estados en base de datos
-- Manejo de reintentos y errores
+**Entrega 2:** Migración a AWS con 6 instancias EC2 independientes. Despliegue automatizado con Terraform, PostgreSQL distribuido en contenedores, y pruebas de carga en infraestructura de nube.
 
-**Message Broker:**
-- RabbitMQ con colas durables
-- Dead Letter Queues (DLQ) para manejo de fallos
-- Reintentos con backoff exponencial
-- Trazabilidad con correlation IDs
+**Entrega 3:** Escalabilidad automática con Application Load Balancer, Auto Scaling Group para el Core API, Amazon RDS PostgreSQL, Amazon S3 para almacenamiento, y observabilidad mejorada con CloudWatch.
 
-**Observabilidad:**
-- Grafana para dashboards y visualización
-- Prometheus para métricas de servicios
-- Loki para agregación de logs
-- Tempo para distributed tracing
-- Exportadores para Nginx, PostgreSQL y contenedores
+Para detalles específicos de cada entrega, consulta las páginas dedicadas: [Entrega 1](Entrega-1), [Entrega 2](Entrega-2), [Entrega 3](Entrega-3).
 
-**Infraestructura:**
-- Nginx como reverse proxy
-- Docker Compose para orquestación
-- Dos instancias de PostgreSQL (auth y core)
-- Volúmenes persistentes para datos
-- Redes aisladas para seguridad
+---
 
-### Flujo de Trabajo
+## Arquitectura del Sistema
 
-1. **Registro y Autenticación:** El jugador se registra y obtiene un token JWT
-2. **Carga de Video:** Sube su video a través del endpoint de upload
-3. **Encolado:** La API guarda el archivo y encola una tarea en RabbitMQ
-4. **Procesamiento:** El worker procesa el video (recorte, normalización, marca de agua)
-5. **Actualización:** El estado del video cambia a "processed" en la base de datos
-6. **Votación:** El público puede votar por los videos procesados
-7. **Rankings:** Los jugadores más votados aparecen en los rankings por ciudad
+El sistema está construido con una arquitectura de microservicios que garantiza escalabilidad, mantenibilidad y separación de responsabilidades. La arquitectura ha evolucionado desde un despliegue local con Docker Compose hasta una solución completa en AWS con servicios gestionados y escalabilidad automática.
+
+Para una descripción detallada de la arquitectura general, consulta [Arquitectura General](Arquitectura-General). Para información específica de cada entrega, revisa las páginas de entregas correspondientes.
+
+### Componentes Principales
+
+**API Principal (Core):** 9 endpoints RESTful documentados con OpenAPI/Swagger. Gestión de videos, endpoints públicos para votación y rankings, autenticación y autorización con JWT.
+
+**Servicio de Autenticación:** Registro y login de usuarios, generación de tokens JWT con refresh tokens, validación de sesiones, base de datos PostgreSQL dedicada.
+
+**Worker de Procesamiento:** Procesamiento asíncrono de videos con Celery, transformación de videos con FFmpeg, actualización automática de estados en base de datos, manejo de reintentos y errores.
+
+**Message Broker:** RabbitMQ con colas durables, Dead Letter Queues (DLQ) para manejo de fallos, reintentos con backoff exponencial, trazabilidad con correlation IDs.
+
+**Observabilidad:** Grafana para dashboards y visualización, Prometheus para métricas de servicios, Loki para agregación de logs, CloudWatch para métricas de AWS (Entrega 3).
+
+**Infraestructura:** Evolución desde Docker Compose local hasta AWS con Application Load Balancer, Auto Scaling Groups, Amazon RDS, Amazon S3 y Terraform para Infrastructure as Code.
 
 ---
 
 ## Navegación
 
 ### Inicio Rápido
-- [Cómo Iniciar](Cómo-Iniciar) - Instalación, configuración y troubleshooting
-- [Observabilidad](Observabilidad) - Monitoreo, métricas, logs y traces
-- [Testing](Testing) - Pruebas unitarias, Postman y Newman CLI
+
+* [Cómo Iniciar](Cómo-Iniciar) - Instalación, configuración y troubleshooting
+* [Observabilidad](Observabilidad) - Monitoreo, métricas, logs y traces
+* [Testing](Testing) - Pruebas unitarias, Postman y Newman CLI
 
 ### Arquitectura
-- [Descripción General](Arquitectura-Descripción) - Decisiones de diseño y patrones
-- [Modelo de Datos](Arquitectura-Modelo-de-Datos) - ERD y entidades
-- [Modelo de Despliegue](Arquitectura-Modelo-de-Despliegue) - Contenedores y redes
-- [Diagrama de Componentes](Arquitectura-Diagrama-de-Componentes) - Microservicios e interacciones
-- [Flujo de Proceso](Arquitectura-Flujo-de-Proceso) - Procesamiento de videos end-to-end
-- [API Documentation](Arquitectura-API-Documentation) - Especificación de endpoints
-- [Reporte SonarQube](Arquitectura-SonarQube-Report) - Análisis de calidad de código
 
-### Pruebas de Carga
-- [Plan de Pruebas](Pruebas-Plan) - Objetivos y escenarios
-- [Escenario 1: Capa Web](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/wiki/Pruebas-Plan#an%C3%A1lisis-de-resultados) - Usuarios concurrentes y throughput
+* [Arquitectura General](Arquitectura-General) - Descripción general y evolución entre entregas
+* [Modelo de Datos](Arquitectura-Modelo-de-Datos) - ERD y entidades
+* [Documentación de API](Arquitectura-API-Documentation) - Especificación de endpoints
 
 ### Entregas
-- [Entrega 1](Entrega-1) - API REST y Procesamiento Asíncrono
+
+* [Entrega 1](Entrega-1) - API REST y Procesamiento Asíncrono
+* [Entrega 2](Entrega-2) - Despliegue en AWS
+* [Entrega 3](Entrega-3) - Escalabilidad en la Capa Web
+
+### Pruebas de Carga
+
+* [Plan de Pruebas](Pruebas-Plan) - Objetivos y escenarios
+* [Escenario 1: Capa Web](Pruebas-Escenario-1) - Usuarios concurrentes y throughput
+* [Escenario 2: Worker](Pruebas-Escenario-2) - Videos procesados por minuto
 
 ---
 
@@ -133,39 +122,40 @@ El sistema está construido con una arquitectura de microservicios que garantiza
 Python 3.12, FastAPI, Pydantic, JWT
 
 **Bases de Datos:**  
-PostgreSQL 15 (2 instancias: auth y core)
+PostgreSQL 15 (contenedores o RDS según entrega)
 
 **Procesamiento Asíncrono:**  
 Celery, RabbitMQ 3.10, FFmpeg
 
 **Infraestructura:**  
-Docker, Docker Compose, Nginx 1.25
+Docker, Docker Compose, Terraform, AWS (EC2, RDS, S3, ALB, ASG), Nginx
 
 **Observabilidad:**  
-Grafana, Prometheus, Loki, Tempo, Promtail, nginx-exporter, pg-exporter, cAdvisor
+Grafana, Prometheus, Loki, CloudWatch, Promtail, nginx-exporter, pg-exporter, cAdvisor
 
 ---
 
 ## Características Técnicas
 
-- **Escalabilidad:** Arquitectura de microservicios con procesamiento asíncrono
-- **Seguridad:** Autenticación JWT con refresh tokens, validación de permisos
-- **Confiabilidad:** Dead Letter Queues, reintentos automáticos, health checks
-- **Observabilidad:** Métricas, logs y traces distribuidos en tiempo real
-- **Calidad:** Pruebas unitarias con cobertura >80%, análisis con SonarQube
-- **Portabilidad:** Containerización completa con Docker Compose
-- **Documentación:** OpenAPI/Swagger, colecciones Postman, Wiki completa
+* **Escalabilidad:** Arquitectura de microservicios con procesamiento asíncrono y escalado automático (Entrega 3)
+* **Seguridad:** Autenticación JWT con refresh tokens, validación de permisos
+* **Confiabilidad:** Dead Letter Queues, reintentos automáticos, health checks, alta disponibilidad multi-AZ (Entrega 3)
+* **Observabilidad:** Métricas, logs y traces distribuidos en tiempo real
+* **Calidad:** Pruebas unitarias con cobertura >80%, análisis con SonarQube
+* **Portabilidad:** Containerización completa con Docker Compose (Entrega 1) y Infrastructure as Code con Terraform (Entregas 2-3)
+* **Documentación:** OpenAPI/Swagger, colecciones Postman, Wiki completa
 
 ---
 
 ## Enlaces
 
-- [Repositorio GitHub](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube)
-- [Releases](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/releases)
-- [Colección Postman](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/tree/main/collections)
-- [README Principal](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube#readme)
+* [Repositorio GitHub](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube)
+* [Releases](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/releases)
+* [Colección Postman](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/tree/main/collections)
+* [README Principal](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/blob/main/README.md)
 
 ---
 
-**Última actualización:** Enero 2025  
-**Versión actual:** v1.0.0
+**Última actualización:** Noviembre 2025  
+**Versión actual:** v3.0.0
+
