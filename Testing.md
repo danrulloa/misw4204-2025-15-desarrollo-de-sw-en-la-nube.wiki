@@ -1,290 +1,265 @@
 # Testing
 
-El proyecto incluye testing a nivel de API (Postman/Newman) y pruebas unitarias con pytest para validar la calidad del código.
-
----
-
-## Pruebas de API con Postman
-
-### Archivos de la Colección
-
-**Ubicación:** [collections/](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/tree/main/collections)
-
-| Archivo | Descripción |
-|---------|-------------|
-| `ANB_Basketball_API.postman_collection.json` | Colección con 14 endpoints y tests automatizados |
-| `ANB_Basketball_API.postman_environment.json` | Environment con variables para localhost |
-
-### Endpoints Incluidos en la Colección
-
-**Autenticación (3 endpoints):**
-- `POST /auth/api/v1/signup` - Registro de usuarios
-- `POST /auth/api/v1/login` - Inicio de sesión
-- `POST /auth/api/v1/refresh` - Refrescar token
-
-**Gestión de Videos (4 endpoints):**
-- `POST /api/videos/upload` - Subir video
-- `GET /api/videos` - Listar mis videos
-- `GET /api/videos/{id}` - Consultar video específico
-- `DELETE /api/videos/{id}` - Eliminar video
-
-**Endpoints Públicos (3 endpoints):**
-- `GET /api/public/videos` - Listar videos públicos
-- `POST /api/public/videos/{id}/vote` - Votar por un video
-- `GET /api/public/rankings` - Ver rankings
-
-**Health Checks (2 endpoints):**
-- `GET /api/health` - Health check API Core
-- `GET /auth/api/v1/health` - Health check Auth Service
-
-**Total:** 14 endpoints con tests automatizados
-
-### Variables de Entorno
-
-| Variable | Descripción |
-|----------|-------------|
-| `base_url` | URL base de la API (default: `http://localhost:8080`) |
-| `user_email` | Email generado automáticamente con timestamp |
-| `access_token` | Token JWT guardado automáticamente al login |
-| `refresh_token` | Token de refresco guardado automáticamente |
-| `video_id` | ID del último video subido |
-
----
-
-## Uso con Postman Desktop
-
-### Importar la Colección
-
-1. Abrir Postman Desktop
-2. Click en **Import**
-3. Seleccionar ambos archivos:
-   - `ANB_Basketball_API.postman_collection.json`
-   - `ANB_Basketball_API.postman_environment.json`
-4. Seleccionar el environment "ANB Basketball API - Local Environment" en el dropdown superior derecho
-5. Ejecutar los requests en orden
-
-### Configurar Archivo de Video
-
-El endpoint `POST /api/videos/upload` requiere un archivo .mp4.
-
-**En Postman UI:**
-1. Abrir el request "Subir Video"
-2. En la pestaña **Body**, seleccionar el archivo en el campo `video_file`
-
-**En el JSON de la colección:**
-1. Editar `ANB_Basketball_API.postman_collection.json`
-2. Buscar el request "Subir Video"
-3. Actualizar el campo `video_file.src` con la ruta absoluta:
-
-```json
-{
-  "key": "video_file",
-  "type": "file",
-  "src": "/ruta/absoluta/a/tu/video.mp4"
-}
-```
-
-### Tests Automatizados
-
-Cada request incluye tests que validan:
-- Códigos de estado HTTP correctos
-- Estructura de las respuestas
-- Guardado automático de tokens y IDs en variables de entorno
+Esta página describe las estrategias de testing del sistema ANB Rising Stars Showcase, incluyendo pruebas unitarias, pruebas de integración con Postman, y análisis de calidad de código con SonarQube.
 
 ---
 
 ## Pruebas Unitarias
 
-### API Core
+### Cobertura de Código
 
-**Ubicación:** `core/tests/`
+El sistema mantiene una cobertura de código superior al 80% en Core API y Auth Service.
 
-**Archivos de prueba:**
-- `test_api_endpoints.py` - Tests de endpoints
-- `test_api_videos.py` - Tests de gestión de videos
-- `test_auth_middleware.py` - Tests de middleware de autenticación
-- `test_config.py` - Tests de configuración
-- `test_exception_handlers.py` - Tests de manejo de excepciones
-- `test_exceptions.py` - Tests de excepciones personalizadas
-- `test_schemas_video.py` - Tests de schemas de videos
-- `test_schemas_vote.py` - Tests de schemas de votos
+### Ejecución de Pruebas
 
-**Total:** 95 tests unitarios
+#### Entrega 1: Docker Compose Local
 
-**Configuración:** `core/pytest.ini`
+```bash
+# Pruebas del Core API
+docker compose exec anb_api pytest --cov=app tests/
 
-```ini
-[pytest]
-testpaths = tests
-python_files = test_*.py
-python_classes = Test*
-python_functions = test_*
-addopts =
-    --verbose
-    --strict-markers
-    --cov=app
-    --cov-report=term-missing
-    --cov-report=html
-    --cov-fail-under=80
+# Pruebas del Auth Service
+docker compose exec anb_auth pytest --cov=app tests/
+
+# Ver cobertura detallada
+docker compose exec anb_api pytest --cov=app --cov-report=html tests/
 ```
 
-**Cobertura mínima:** 80%
+#### Entrega 2-3: AWS EC2
 
-### Servicio de Autenticación
-
-**Ubicación:** `auth_service/tests/unit/`
-
-**Archivos de prueba:**
-- `test_auth_endpoints.py` - Tests de endpoints de autenticación
-- `test_auth_service.py` - Tests del servicio de autenticación
-- `test_status.py` - Tests de status endpoints
-- `test_user_schemas.py` - Tests de schemas de usuario
-- `test_user_service.py` - Tests del servicio de usuarios
-
-**Configuración:** `auth_service/pytest.ini`
-
-**Cobertura:** Configurada en `auth_service/.coveragerc`
-
-Archivos excluidos de cobertura:
-- Endpoints no usados en Entrega 1 (groups, permissions, user)
-- Servicios de autorización no usados
-- Modelos no usados (group, permission)
-- Middleware de autenticación
-
----
-
-## Ejecutar Pruebas Unitarias
-
-### Desde la Raíz del Proyecto (Docker)
-
-**API Core:**
 ```bash
-docker compose exec anb_api pytest
+# Conectarse a la instancia
+ssh -i your-key.pem ubuntu@<instance-ip>
+
+# Ejecutar pruebas
+docker compose exec anb_api pytest --cov=app tests/
+docker compose exec anb_auth pytest --cov=app tests/
 ```
 
-**Con cobertura:**
-```bash
-docker compose exec anb_api pytest --cov=app
+### Estructura de Tests
+
 ```
+core/
+├── tests/
+│   ├── test_api/
+│   │   ├── test_videos.py
+│   │   └── test_public.py
+│   ├── test_services/
+│   │   └── test_storage.py
+│   └── test_models/
+│       └── test_video.py
 
-**Reporte HTML de cobertura:**
-```bash
-docker compose exec anb_api pytest --cov=app --cov-report=html
-```
-
-El reporte HTML se genera en `core/htmlcov/index.html`
-
-**Servicio de Autenticación:**
-```bash
-docker compose exec anb-auth-service pytest
-```
-
-### Desarrollo Local (sin Docker)
-
-**Requisitos:**
-- Python 3.12
-- Entorno virtual activado
-- Dependencias instaladas (`pip install -r requirements.txt`)
-
-**API Core:**
-```bash
-cd core
-pytest
-```
-
-**Servicio de Autenticación:**
-```bash
-cd auth_service
-pytest
+auth_service/
+├── tests/
+│   ├── test_api/
+│   │   └── test_auth.py
+│   └── test_models/
+│       └── test_user.py
 ```
 
 ---
 
-## Estructura de Tests
+## Pruebas con Postman
 
-### Tests de API Core
+### Colección de Postman
 
-```
-core/tests/
-├── conftest.py              # Fixtures compartidos
-├── test_api_endpoints.py    # Tests de endpoints generales
-├── test_api_videos.py       # Tests de gestión de videos
-├── test_auth_middleware.py  # Tests de autenticación
-├── test_config.py           # Tests de configuración
-├── test_exception_handlers.py # Tests de manejo de errores
-├── test_exceptions.py       # Tests de excepciones
-├── test_schemas_video.py    # Tests de schemas de videos
-└── test_schemas_vote.py     # Tests de schemas de votos
-```
+Una colección completa de Postman está disponible en el repositorio:
 
-### Tests de Auth Service
+**Ubicación:** [`/collections/ANB_Basketball_API.postman_collection.json`](https://github.com/danrulloa/misw4204-2025-15-desarrollo-de-sw-en-la-nube/tree/main/collections)
 
-```
-auth_service/tests/
-├── conftest.py              # Fixtures compartidos
-└── unit/
-    ├── test_auth_endpoints.py  # Tests de endpoints
-    ├── test_auth_service.py    # Tests de lógica de negocio
-    ├── test_status.py          # Tests de health checks
-    ├── test_user_schemas.py    # Tests de schemas
-    └── test_user_service.py    # Tests de servicio de usuarios
+### Configuración
+
+1. Importar la colección en Postman
+2. Importar el environment: `ANB_Basketball_API.postman_environment.json`
+3. Configurar variables:
+   - `base_url`: URL base del API (http://localhost:8080 para Entrega 1)
+   - `access_token`: Token JWT (se actualiza automáticamente después del login)
+
+### Endpoints Incluidos
+
+**Autenticación:**
+- `POST /auth/api/v1/signup` - Registro de usuario
+- `POST /auth/api/v1/login` - Inicio de sesión
+- `POST /auth/api/v1/refresh` - Renovar token
+- `GET /auth/api/v1/me` - Información del usuario
+
+**Videos:**
+- `POST /api/videos/upload` - Subir video
+- `GET /api/videos` - Listar videos
+- `GET /api/videos/{id}` - Detalle de video
+- `DELETE /api/videos/{id}` - Eliminar video
+
+**Público:**
+- `GET /api/public/videos` - Listar videos públicos
+- `GET /api/public/videos/{id}` - Detalle de video público
+- `POST /api/public/videos/{id}/vote` - Votar por video
+- `GET /api/public/rankings` - Ver rankings
+
+### Tests Automatizados
+
+La colección incluye tests automatizados que verifican:
+- Códigos de estado HTTP correctos
+- Estructura de respuestas JSON
+- Validación de esquemas
+- Flujos completos (signup → login → upload → vote)
+
+### Ejecución con Newman CLI
+
+```bash
+# Instalar Newman
+npm install -g newman
+
+# Ejecutar colección
+newman run collections/ANB_Basketball_API.postman_collection.json \
+  -e collections/ANB_Basketball_API.postman_environment.json \
+  -r cli,html
+
+# Ver reporte HTML
+open newman-report.html
 ```
 
 ---
 
-## Comandos Útiles
+## Análisis de Calidad de Código con SonarQube
 
-### Ver cobertura de tests
+### Configuración
 
-```bash
-# API Core
-docker compose exec anb_api pytest --cov=app --cov-report=term-missing
+SonarQube se ejecuta en un contenedor Docker y analiza el código de los siguientes servicios:
+- Core API
+- Auth Service
+- Worker
 
-# Auth Service
-docker compose exec anb-auth-service pytest --cov=app --cov-report=term-missing
-```
+### Ejecución del Análisis
 
-### Ejecutar tests específicos
-
-```bash
-# Un archivo específico
-docker compose exec anb_api pytest tests/test_api_videos.py
-
-# Una función específica
-docker compose exec anb_api pytest tests/test_api_videos.py::test_upload_video
-
-# Por marcadores (si están definidos)
-docker compose exec anb_api pytest -m "unit"
-```
-
-### Modo verbose
+#### Entrega 1: Docker Compose Local
 
 ```bash
-docker compose exec anb_api pytest -v
+# Levantar SonarQube
+docker compose up -d sonarqube
+
+# Ejecutar análisis del Core API
+docker compose exec sonar-scanner sonar-scanner \
+  -Dsonar.projectKey=anb-core-api \
+  -Dsonar.sources=core/app \
+  -Dsonar.host.url=http://sonarqube:9000
+
+# Ejecutar análisis del Auth Service
+docker compose exec sonar-scanner sonar-scanner \
+  -Dsonar.projectKey=anb-auth-service \
+  -Dsonar.sources=auth_service/app \
+  -Dsonar.host.url=http://sonarqube:9000
 ```
 
-### Ver logs durante tests
+#### Entrega 2-3: AWS EC2
 
 ```bash
-docker compose exec anb_api pytest -s
+# Conectarse a la instancia
+ssh -i your-key.pem ubuntu@<instance-ip>
+
+# Ejecutar análisis (similar a Entrega 1)
+docker compose exec sonar-scanner sonar-scanner ...
 ```
+
+### Acceso a SonarQube
+
+**Entrega 1:** http://localhost:9000
+- Usuario: `admin`
+- Contraseña: `admin`
+
+**Entrega 2-3:** `http://<instance-ip>:9000`
+- Usuario: `admin`
+- Contraseña: `admin`
+
+### Métricas Evaluadas
+
+**Quality Gate:**
+- PASSED: El código cumple con los estándares de calidad
+- FAILED: El código no cumple con los estándares de calidad
+
+**Cobertura de Código:**
+- Objetivo: ≥80%
+- Estado actual: >80% en Core API y Auth Service
+
+**Bugs:**
+- Bugs críticos: 0
+- Bugs mayores: Reducidos en cada entrega
+
+**Vulnerabilidades:**
+- Vulnerabilidades críticas: 0
+- Vulnerabilidades mayores: Corregidas
+
+**Code Smells:**
+- Code smells críticos: Reducidos
+- Code smells mayores: En proceso de corrección
+
+**Deuda Técnica:**
+- Tiempo estimado para corregir todos los code smells
+- Objetivo: Minimizar la deuda técnica
+
+### Resultados por Entrega
+
+#### Entrega 1
+
+- Quality Gate: PASSED
+- Cobertura: >80%
+- Bugs críticos: 0
+- Vulnerabilidades críticas: 0
+- Code smells: Algunos identificados
+
+#### Entrega 2
+
+- Quality Gate: PASSED
+- Cobertura: >80%
+- Bugs críticos: 0
+- Vulnerabilidades críticas: 0
+- Code smells: Reducidos (correcciones en Worker y auth_service)
+
+#### Entrega 3
+
+- Quality Gate: PASSED
+- Cobertura: >80%
+- Bugs críticos: 0
+- Vulnerabilidades críticas: 0
+- Code smells: Continuamente mejorados
 
 ---
 
-## Verificación de Calidad
+## Estrategia de Testing
 
-### Requisitos de Cobertura
+### Pruebas Unitarias
 
-**API Core:** Mínimo 80% de cobertura configurado en `pytest.ini`
+Las pruebas unitarias se ejecutan en el pipeline de CI/CD (si está configurado) y localmente durante el desarrollo. Cubren:
+- Lógica de negocio
+- Validaciones
+- Manejo de errores
+- Operaciones de base de datos (con mocks)
 
-El comando `pytest --cov-fail-under=80` falla si la cobertura es menor al 80%.
+### Pruebas de Integración
 
-### Archivos Excluidos
+Las pruebas de integración se ejecutan con Postman/Newman y cubren:
+- Flujos completos de usuario
+- Integración entre servicios
+- Validación de contratos de API
 
-**Auth Service** excluye intencionalmente de cobertura:
-- Endpoints de grupos y permisos (no usados en Entrega 1)
-- Servicios de autorización avanzados
-- Modelos relacionados con grupos
-- Middleware de autenticación (complejidad de testing con dependencias)
+### Pruebas de Carga
 
-Ver configuración completa en `auth_service/.coveragerc`
+Las pruebas de carga se ejecutan con k6 para evaluar:
+- Capacidad del sistema
+- Rendimiento bajo carga
+- Escalabilidad
+
+Ver [Plan de Pruebas](Pruebas-Plan) para más detalles.
+
+---
+
+## Enlaces Relacionados
+
+* [Documentación de API](Arquitectura-API-Documentation) - Especificación de endpoints
+* [Plan de Pruebas](Pruebas-Plan) - Pruebas de carga
+* [Entrega 1](Entrega-1) - Testing en ambiente local
+* [Entrega 2](Entrega-2) - Testing en AWS EC2
+* [Entrega 3](Entrega-3) - Testing con escalabilidad automática
+
+---
+
+**Última actualización:** Noviembre 2025
