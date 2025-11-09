@@ -401,16 +401,3 @@ Estas interfaces permiten:
 ### Rate Limiting
 
 Actualmente no se implementa rate limiting, pero se recomienda para producción.
-
----
-
-## Enlaces Relacionados
-
-* [Arquitectura General](Arquitectura-General) - Descripción general del sistema
-* [Testing](Testing) - Guía de uso de Postman y pruebas
-* [Entrega 1](Entrega-1) - Implementación inicial de la API
-* [Entrega 3](Entrega-3) - API con escalabilidad automática
-
----
-
-**Última actualización:** Noviembre 2025
