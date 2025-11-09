@@ -19,7 +19,7 @@
 * [Entrega 2](Entrega-2)
 * [Entrega 3](Entrega-3)
   * [Pruebas de Carga](Pruebas-carga-entrega-3)
-  * Sonar Entrega 3
+  * [Sonar Entrega 3](sonar-entrega-3)
 
 ## Pruebas de Carga
 
