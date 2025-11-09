@@ -33,6 +33,46 @@ En esta entrega se busca obtener la tasa real de procesamiento (videos/minuto y 
 - **Pruebas:** carga puntual (ráfaga de procesamiento de 115 videos)
 
 ---
+## Query para obtener resultados
+
+``` 
+/* Throughput de videos procesados (usa processed_at) */
+SELECT
+  COALESCE(SUM(CASE WHEN c.bucket = '60m' THEN c.cnt END), 0)                              AS processed_60m_total,
+  ROUND(COALESCE(SUM(CASE WHEN c.bucket = '60m' THEN c.cnt END), 0) / 60.0, 2)            AS avg_per_min_60m,
+  ROUND(COALESCE(SUM(CASE WHEN c.bucket = '60m' THEN c.cnt END), 0) / 3600.0, 3)          AS avg_per_sec_60m,
+
+  COALESCE(SUM(CASE WHEN c.bucket = '5m' THEN c.cnt END), 0)                               AS processed_5m_total,
+  ROUND(COALESCE(SUM(CASE WHEN c.bucket = '5m' THEN c.cnt END), 0) / 5.0, 2)              AS avg_per_min_5m,
+  ROUND(COALESCE(SUM(CASE WHEN c.bucket = '5m' THEN c.cnt END), 0) / 300.0, 3)            AS avg_per_sec_5m,
+
+  COALESCE(SUM(CASE WHEN c.bucket = '1m' THEN c.cnt END), 0)                               AS processed_last_minute,
+  ROUND(COALESCE(SUM(CASE WHEN c.bucket = '1m' THEN c.cnt END), 0) / 60.0, 3)             AS per_sec_last_minute
+FROM (
+  SELECT '60m' AS bucket, COUNT(*)::numeric AS cnt
+  FROM videos
+  WHERE status = 'processed'
+    AND processed_at >= now() - interval '60 minutes'
+
+  UNION ALL
+
+  SELECT '5m' AS bucket, COUNT(*)::numeric AS cnt
+  FROM videos
+  WHERE status = 'processed'
+    AND processed_at >= now() - interval '5 minutes'
+
+  UNION ALL
+
+  SELECT '1m' AS bucket, COUNT(*)::numeric AS cnt
+  FROM videos
+  WHERE status = 'processed'
+    AND processed_at >= date_trunc('minute', now()) - interval '1 minute'
+    AND processed_at <  date_trunc('minute', now())
+) AS c;
+
+```
+
+---
 
 ## Resultados
 
