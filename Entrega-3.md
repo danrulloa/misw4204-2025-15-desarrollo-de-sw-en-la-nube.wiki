@@ -12,7 +12,7 @@ https://github.com/user-attachments/assets/a85021df-52fe-457a-a5aa-3762f2568606
 
 <img width="1250" height="1150" alt="diagrama_despliegue_entrega3" src="https://github.com/user-attachments/assets/c1310327-11ea-46f7-bc35-f0a46bf2f707" />
 
-## Diagrema de Flujo
+## Diagrama de Flujo
 <img width="800" height="1250" alt="diagrama_flujo_entrega3" src="https://github.com/user-attachments/assets/bb7e76f9-d3d7-4169-a85f-72541a73e04b" />
 
 ## Diagrama de componentes
