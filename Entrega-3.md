@@ -1,3 +1,10 @@
+La tercera entrega del proyecto comprende  de todo el exosistema en AWS con sistema de autoscaling.
+---
+### [--> LINK AL VIDEO DE PRESENTACIÓN DE ENTREGA 3<--](https://uniandes-my.sharepoint.com/:v:/g/personal/d_ulloa_uniandes_edu_co/EeII53bMOjtBvnwMnb5yXGMBR5xwJb60n6Rm0I6ZqDuKIQ?e=pTOaHD)
+
+https://github.com/user-attachments/assets/a85021df-52fe-457a-a5aa-3762f2568606
+
+
 ---
 # *Arquitectura Entrega 3*
 ### --> ¡¡OJO: PARA VER MEJOR los DIAGRAMA ES MEJOR ABRIR EN NUEVA PESTAÑA!!<--
