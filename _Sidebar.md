@@ -23,4 +23,4 @@
 
 ## Pruebas de Carga
 
-* [Plan de Pruebas](Pruebas-Plan)
+* [Plan de Pruebas Explicado](Explicacion-Pruebas-Plan)
