@@ -71,4 +71,44 @@ El diagrama de despliegue muestra la infraestructura física y la distribución 
 
 <img width="3164" height="905" alt="bLV1RXit4xxlKmni_4XiGD0lfIbGeIqYIx4JGBRbh5EZgOjWj3kH2L6aGdBL24MkVO2-GOyzzDHRhtwJFac7tAKihLHBLG93o_dccs-6v2VfXNLeN36LYHDE4dGlJg01VO5ZWrE4dA2dfpEjI3coyBGh7NBKyeeO2IbopE6ya4uqkk-EaiHEX9eXPq8MirAtO5f3cKCrbhG2MQx1pmd06rselAUD8WEjDY-SQ9EJwMcf3Hm-" src="https://github.com/user-attachments/assets/42f0a205-ba0f-4efa-88da-423d3a623f06" />
 
+## 5. Referencias a Documentación de la Evolución del Proyecto
+
+Para mayor detalle sobre la implementación de la infraestructura y su evolución, consultar los siguientes documentos:
+
+### 5.1 Documentación de Infraestructura
+- **[infra/README.md](../infra/README.md)**: Guía completa de despliegue con Terraform
+  - Requisitos previos y dependencias
+  - Variables de configuración
+  - Instrucciones paso a paso para `terraform init`, `plan` y `apply`
+  - Comandos de verificación post-despliegue
+  - Troubleshooting y solución de problemas comunes
+  - Estructura de directorios y archivos
+  - Gestión de credenciales AWS (perfiles y variables de entorno)
+
+### 5.2 Código de Infraestructura como Código (IaC)
+- **[infra/main.tf](../infra/main.tf)**: Definición completa de la infraestructura en Terraform
+  - Configuración de providers AWS (versión ~> 5.0)
+  - Declaración de todas las variables (`region`, `key_name`, `admin_cidr`, etc.)
+  - Data sources para VPC, subnets, AMIs y descubrimiento de instancias ASG
+  - Security Groups con reglas de ingress/egress por rol
+  - Launch Templates para Core API y Workers con user data scripts
+  - Auto Scaling Groups con políticas de target tracking (CPU y requests)
+  - RDS PostgreSQL Multi-AZ (Core y Auth) con subnet groups
+  - Application Load Balancer con listener rules y target groups
+  - S3 bucket con versionado, cifrado y objetos de assets
+  - SQS queues (video_tasks y video_dlq) con configuración de visibilidad y retención
+  - Outputs con IPs, DNS del ALB, URLs de servicios y configuración de HA
+
+### 5.3 Archivos Complementarios
+- **[infra/userdata.sh.tftpl](../infra/userdata.sh.tftpl)**: Template de script de inicialización para instancias EC2
+  - Instalación de Docker y Docker Compose
+  - Clonado del repositorio y checkout de branch
+  - Configuración de variables de entorno por rol
+  - Inicio automático de servicios con Docker Compose
+  
+- **[infra/terraform.tfvars.example](../infra/terraform.tfvars.example)**: Ejemplo de archivo de variables
+  - Valores de ejemplo para configuración local
+  - Comentarios explicativos para cada variable
+  - Guía de configuración de credenciales
+
 
