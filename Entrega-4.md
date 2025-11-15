@@ -52,6 +52,8 @@ La configuración Multi-AZ garantiza que si una zona de disponibilidad completa 
 ## 4.1 Diagrama de Componentes
 
 El siguiente diagrama muestra la arquitectura lógica del sistema, destacando la distribución de componentes en múltiples Availability Zones:
+> **💡 Nota:** Para una mejor visualización, se recomienda abrir los diagramas en una nueva pestaña haciendo clic derecho sobre la imagen y seleccionando "Abrir imagen en una pestaña nueva" o "Open image in new tab".
+
 <img width="1904" height="872" alt="XLJ1Rjj64BtpAmRkeT715fgWFHHe4LcotG9AB9jkVH5GZ9SJUQlbBZEx56eKkVO3-WSzzf1JRxtgJ_ebdUMAea8AZcnOtDdttimRp_2r3yYXBaqMT304axVdS0epZIl64g4WcBgoSfPi80ylSYhH8dmpoZA_rhP2GO5g4Nbu4Wac5T2k37MGBWQ_Pm2thhR5rB4bXgzUIk3SSK4yTSOnVF5ryubHLEiLH-pkvd8MVx8FMOOg" src="https://github.com/user-attachments/assets/07233949-ac91-46c1-8480-e31a264ed79c" />
 **Descripción del flujo:**
 
@@ -65,6 +67,7 @@ El siguiente diagrama muestra la arquitectura lógica del sistema, destacando la
 ## 4.2 Diagrama de Despliegue
 
 El diagrama de despliegue muestra la infraestructura física y la distribución de componentes en la nube de AWS:
+> **💡 Nota:** Para una mejor visualización, se recomienda abrir los diagramas en una nueva pestaña haciendo clic derecho sobre la imagen y seleccionando "Abrir imagen en una pestaña nueva" o "Open image in new tab".
 
 <img width="3164" height="905" alt="bLV1RXit4xxlKmni_4XiGD0lfIbGeIqYIx4JGBRbh5EZgOjWj3kH2L6aGdBL24MkVO2-GOyzzDHRhtwJFac7tAKihLHBLG93o_dccs-6v2VfXNLeN36LYHDE4dGlJg01VO5ZWrE4dA2dfpEjI3coyBGh7NBKyeeO2IbopE6ya4uqkk-EaiHEX9eXPq8MirAtO5f3cKCrbhG2MQx1pmd06rselAUD8WEjDY-SQ9EJwMcf3Hm-" src="https://github.com/user-attachments/assets/42f0a205-ba0f-4efa-88da-423d3a623f06" />
 
