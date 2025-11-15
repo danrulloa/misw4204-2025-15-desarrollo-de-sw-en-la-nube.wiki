@@ -106,9 +106,5 @@ Para mayor detalle sobre la implementación de la infraestructura y su evolució
   - Configuración de variables de entorno por rol
   - Inicio automático de servicios con Docker Compose
   
-- **[infra/terraform.tfvars.example](../infra/terraform.tfvars.example)**: Ejemplo de archivo de variables
-  - Valores de ejemplo para configuración local
-  - Comentarios explicativos para cada variable
-  - Guía de configuración de credenciales
 
 
