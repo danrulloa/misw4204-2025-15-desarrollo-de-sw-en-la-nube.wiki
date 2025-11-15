@@ -65,6 +65,7 @@ El siguiente diagrama muestra la arquitectura lógica del sistema, destacando la
 ## 4.2 Diagrama de Despliegue
 
 El diagrama de despliegue muestra la infraestructura física y la distribución de componentes en la nube de AWS:
-<img width="1904" height="872" alt="bLV1RXit4xxlKmni_4XiGD0lfIbGeIqYIx4JGBRbh5EZgOjWj3kH2L6aGdBL24MkVO2-GOyzzDHRhtwJFac7tAKihLHBLG93o_dccs-6v2VfXNLeN36LYHDE4dGlJg01VO5ZWrE4dA2dfpEjI3coyBGh7NBKyeeO2IbopE6ya4uqkk-EaiHEX9eXPq8MirAtO5f3cKCrbhG2MQx1pmd06rselAUD8WEjDY-SQ9EJwMcf3Hm-" src="https://github.com/user-attachments/assets/13bf0cbc-6cc4-4660-9bfc-e7cfd06286d4" />
+
+<img width="3164" height="905" alt="bLV1RXit4xxlKmni_4XiGD0lfIbGeIqYIx4JGBRbh5EZgOjWj3kH2L6aGdBL24MkVO2-GOyzzDHRhtwJFac7tAKihLHBLG93o_dccs-6v2VfXNLeN36LYHDE4dGlJg01VO5ZWrE4dA2dfpEjI3coyBGh7NBKyeeO2IbopE6ya4uqkk-EaiHEX9eXPq8MirAtO5f3cKCrbhG2MQx1pmd06rselAUD8WEjDY-SQ9EJwMcf3Hm-" src="https://github.com/user-attachments/assets/42f0a205-ba0f-4efa-88da-423d3a623f06" />
 
 
