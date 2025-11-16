@@ -21,6 +21,6 @@
   * [Pruebas de Carga](Pruebas-carga-entrega-3)
   * [Sonar Entrega 3](sonar-entrega-3)
 * [Entrega 4](Entrega-4)
-## Pruebas de Carga
+  * [Pruebas de Carga](Pruebas-carga-entrega-4)
 
 * [Plan de Pruebas Explicado](Explicacion-Pruebas-Plan)
