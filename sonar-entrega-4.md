@@ -1,6 +1,6 @@
 # Análisis de Calidad de Código - SonarQube
 
-<img width="3230" height="1485" alt="SonarQube" src="https://github.com/user-attachments/assets/796db860-cf64-4eaf-b5f0-3c5a1993d2bb" />
+<img width="1200" height="500" alt="SonarQube" src="https://github.com/user-attachments/assets/796db860-cf64-4eaf-b5f0-3c5a1993d2bb" />
 
 El análisis de calidad de código mediante SonarQube para la Entrega 4 evalúa tres componentes principales del proyecto ANB Rising Stars Showcase:
 
