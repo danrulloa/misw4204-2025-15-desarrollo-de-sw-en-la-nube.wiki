@@ -72,7 +72,7 @@ El siguiente diagrama muestra la arquitectura lógica del sistema, destacando la
 El diagrama de despliegue muestra la infraestructura física y la distribución de componentes en la nube de AWS:
 > **💡 Nota:** Para una mejor visualización, se recomienda abrir los diagramas en una nueva pestaña haciendo clic derecho sobre la imagen y seleccionando "Abrir imagen en una pestaña nueva" o "Open image in new tab".
 
-<img width="3164" height="450" alt="bLV1RXit4xxlKmni_4XiGD0lfIbGeIqYIx4JGBRbh5EZgOjWj3kH2L6aGdBL24MkVO2-GOyzzDHRhtwJFac7tAKihLHBLG93o_dccs-6v2VfXNLeN36LYHDE4dGlJg01VO5ZWrE4dA2dfpEjI3coyBGh7NBKyeeO2IbopE6ya4uqkk-EaiHEX9eXPq8MirAtO5f3cKCrbhG2MQx1pmd06rselAUD8WEjDY-SQ9EJwMcf3Hm-" src="https://github.com/user-attachments/assets/42f0a205-ba0f-4efa-88da-423d3a623f06" />
+<img width="2474" height="1244" alt="dLNDRjj64BxpAGRA8LOHHR3TN0gaY2t9hb4xbaGxlWWeXiinlV5gbzrTod6BFaoFFUG5UlMBTPOhCXBX7wGoB50xt_VD__A3ysXzjLI9bruH77myXBbqKXUGiiL1UcFk13g20Omb5XQN23d1c5of91KLmSx1LTfF4dShTObi1s6MfT6aVUhlMTAIyAWBHHiGRLZZpmJW4CLjOKsbyv5HniAhet7u2nPZSxBhqtVrXq_d4Mer" src="https://github.com/user-attachments/assets/02223304-ada1-4a18-a03e-bcd9ca30c75b" />
 
 ## 5. Referencias a Documentación de la Evolución del Proyecto
 
