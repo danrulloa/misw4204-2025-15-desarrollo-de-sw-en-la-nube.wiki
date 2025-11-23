@@ -23,5 +23,8 @@
 * [Entrega 4](Entrega-4)
   * [Pruebas de Carga](Pruebas-carga-entrega-4)
   * [Sonar Entrega 4](sonar-entrega-4)
+* [Entrega 5 - Final](Entrega-5)
+  * [Pruebas de Carga](Pruebas-carga-entrega-5)
+  * [Sonar Entrega 5](sonar-entrega-5)
 
 * [Plan de Pruebas Explicado](Explicacion-Pruebas-Plan)
