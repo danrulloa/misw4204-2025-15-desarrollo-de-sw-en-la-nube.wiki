@@ -339,3 +339,104 @@ ubuntu@ip-172-31-65-7:~$ k6 run 0unaPeticion.js
 running (00m00.6s), 0/1 VUs, 1 complete and 0 interrupted iterations
 default ✓ [======================================] 1 VUs  00m00.6s/10m0s  1/1 shared iters
 
+## 22:05
+ubuntu@ip-172-31-65-7:~$ k6 run 1sanidad.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 1sanidad.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: Up to 5 looping VUs for 1m0s over 1 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS
+
+    http_req_duration
+    ✓ 'p(95)<5000' p(95)=1.9s
+
+    http_req_sending
+    ✓ 'p(95)<3000' p(95)=1.41s
+
+    http_req_waiting
+    ✓ 'p(95)<4000' p(95)=604.6ms
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 134     2.204155/s
+    checks_succeeded...: 100.00% 134 out of 134
+    checks_failed......: 0.00%   0 out of 134
+
+    ✓ upload status ok
+
+    CUSTOM
+    timing_blocked.................: min=0.004336   avg=0.070639   med=0.009876   p(90)=0.015288    p(95)=0.034939    p(99)=1.928529
+    timing_connecting..............: min=0          avg=0.042633   med=0          p(90)=0           p(95)=0           p(99)=0.597742
+    timing_receiving...............: min=0.049162   avg=0.210693   med=0.14407    p(90)=0.370835    p(95)=0.453213    p(99)=1.090619
+    timing_sending.................: min=117.399112 avg=797.623203 med=704.10034  p(90)=1318.658444 p(95)=1411.666742 p(99)=1450.45879
+    timing_waiting.................: min=90.946705  avg=269.123285 med=241.375526 p(90)=487.196723  p(95)=604.603058  p(99)=737.756689
+    upload_rate_mb_s...............: min=30.611124  avg=80.522028  med=68.767718  p(90)=147.451269  p(95)=153.653178  p(99)=166.276236
+
+    HTTP
+    http_req_duration..............: min=208.44ms   avg=1.06s      med=1.01s      p(90)=1.72s       p(95)=1.9s        p(99)=2.01s
+      { expected_response:true }...: min=208.44ms   avg=1.06s      med=1.01s      p(90)=1.72s       p(95)=1.9s        p(99)=2.01s
+    http_req_failed................: 0.00%  0 out of 134
+    http_reqs......................: 134    2.204155/s
+
+    EXECUTION
+    iteration_duration.............: min=358.6ms    avg=1.13s      med=1.05s      p(90)=1.79s       p(95)=1.94s       p(99)=2.09s
+    iterations.....................: 134    2.204155/s
+    vus............................: 4      min=1        max=4
+    vus_max........................: 5      min=5        max=5
+
+    NETWORK
+    data_received..................: 48 kB  794 B/s
+    data_sent......................: 6.8 GB 112 MB/s
+
+
+
+
+running (1m00.8s), 0/5 VUs, 134 complete and 0 interrupted iterations
+default ✓ [======================================] 0/5 VUs  1m0s
+
+## 22:45
+
+
+ubuntu@ip-172-31-65-7:~$ k6 run 2escalamiento.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 2escalamiento.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 8m30s max duration (incl. graceful stop):
+              * default: Up to 5 looping VUs for 8m0s over 2 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+Killed
+
+<img width="2329" height="507" alt="image" src="https://github.com/user-attachments/assets/50f42722-5add-42e8-8414-cc386033948e" />
+
+<img width="2062" height="757" alt="image" src="https://github.com/user-attachments/assets/1e4937dd-3d24-47d6-baac-6c69543b2783" />
+
+<img width="2049" height="710" alt="image" src="https://github.com/user-attachments/assets/c3fcf5e3-940d-441a-b91b-616f82703f04" />
+
+<img width="2075" height="758" alt="image" src="https://github.com/user-attachments/assets/e879fcbe-14eb-425e-90c2-d96e2faeb510" />
+
+<img width="2025" height="609" alt="image" src="https://github.com/user-attachments/assets/bbd6cb0e-f7ec-4a26-9418-5c7df0e5ccda" />
+
+<img width="1737" height="785" alt="image" src="https://github.com/user-attachments/assets/158ce4a9-b2ee-414f-b344-f9166638f6a6" />
+
+<img width="2293" height="753" alt="image" src="https://github.com/user-attachments/assets/dbcaa397-79e8-40f6-acf3-6e50843e3a40" />
