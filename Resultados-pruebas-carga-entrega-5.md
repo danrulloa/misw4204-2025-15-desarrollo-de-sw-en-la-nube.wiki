@@ -444,3 +444,135 @@ Killed
 |processed_60m_total|avg_per_min_60m|avg_per_sec_60m|processed_5m_total|avg_per_min_5m|avg_per_sec_5m|processed_last_minute|per_sec_last_minute|
 |-------------------|---------------|---------------|------------------|--------------|--------------|---------------------|-------------------|
 |1.301              |21,68          |0,361          |1.301             |260,2         |4,337         |0                    |0                  |
+
+ubuntu@ip-172-31-65-7:~$ k6 run --vus 2 --duration 8m 2escalamiento.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 2escalamiento.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 8m30s max duration (incl. graceful stop):
+              * default: 2 looping VUs for 8m0s (gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS
+
+    http_req_duration
+    ✗ 'p(95)<1000' p(95)=1.16s
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 896     1.865429/s
+    checks_succeeded...: 100.00% 896 out of 896
+    checks_failed......: 0.00%   0 out of 896
+
+    ✓ upload status ok
+
+    CUSTOM
+    timing_blocked.................: min=0.002814   avg=0.031835   med=0.009664   p(90)=0.013517   p(95)=0.017496   p(99)=0.073531
+    timing_connecting..............: min=0          avg=0.001411   med=0          p(90)=0          p(95)=0          p(99)=0
+    timing_receiving...............: min=0.039992   avg=0.173178   med=0.125233   p(90)=0.282295   p(95)=0.346669   p(99)=0.614565
+    timing_sending.................: min=137.645703 avg=818.054784 med=903.516605 p(90)=962.837159 p(95)=980.228313 p(99)=1027.848788
+    timing_waiting.................: min=119.424734 avg=176.676212 med=173.847615 p(90)=192.790219 p(95)=204.163279 p(99)=326.947874
+    upload_rate_mb_s...............: min=45.186832  avg=74.221144  med=53.589616  p(90)=117.210029 p(95)=244.474565 p(99)=284.477682
+
+    HTTP
+    http_req_duration..............: min=287.75ms   avg=994.9ms    med=1.07s      p(90)=1.14s      p(95)=1.16s      p(99)=1.21s
+      { expected_response:true }...: min=287.75ms   avg=994.9ms    med=1.07s      p(90)=1.14s      p(95)=1.16s      p(99)=1.21s
+    http_req_failed................: 0.00%  0 out of 896
+    http_reqs......................: 896    1.865429/s
+
+    EXECUTION
+    iteration_duration.............: min=326.83ms   avg=1.07s      med=1.15s      p(90)=1.2s       p(95)=1.22s      p(99)=1.29s
+    iterations.....................: 896    1.865429/s
+    vus............................: 2      min=2        max=2
+    vus_max........................: 2      min=2        max=2
+
+    NETWORK
+    data_received..................: 323 kB 672 B/s
+    data_sent......................: 46 GB  95 MB/s
+
+
+
+
+running (8m00.3s), 0/2 VUs, 896 complete and 0 interrupted iterations
+default ✓ [======================================] 2 VUs  8m0s
+ERRO[0481] thresholds on metrics 'http_req_duration' have been crossed
+
+## 23:11
+ubuntu@ip-172-31-65-7:~$ k6 run --vus 2 --duration 5m 3sostenidaCorta.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 3sostenidaCorta.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 5m30s max duration (incl. graceful stop):
+              * default: 2 looping VUs for 5m0s (gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 1463    4.867787/s
+    checks_succeeded...: 100.00% 1463 out of 1463
+    checks_failed......: 0.00%   0 out of 1463
+
+    ✓ upload status ok
+
+    HTTP
+    http_req_duration..............: avg=356.09ms min=192.26ms med=257.26ms max=877.58ms p(90)=616.63ms p(95)=639.73ms
+      { expected_response:true }...: avg=356.09ms min=192.26ms med=257.26ms max=877.58ms p(90)=616.63ms p(95)=639.73ms
+    http_req_failed................: 0.00%  0 out of 1463
+    http_reqs......................: 1463   4.867787/s
+
+    EXECUTION
+    iteration_duration.............: avg=410.47ms min=227.92ms med=323.58ms max=916.55ms p(90)=665.27ms p(95)=686.28ms
+    iterations.....................: 1463   4.867787/s
+    vus............................: 2      min=2         max=2
+    vus_max........................: 2      min=2         max=2
+
+    NETWORK
+    data_received..................: 527 kB 1.8 kB/s
+    data_sent......................: 74 GB  247 MB/s
+
+
+
+
+running (5m00.5s), 0/2 VUs, 1463 complete and 0 interrupted iterations
+default ✓ [======================================] 2 VUs  5m0s
+
+|processed_60m_total|avg_per_min_60m|avg_per_sec_60m|processed_5m_total|avg_per_min_5m|avg_per_sec_5m|processed_last_minute|per_sec_last_minute|
+|-------------------|---------------|---------------|------------------|--------------|--------------|---------------------|-------------------|
+|1.689              |28,15          |0,469          |1.689             |337,8         |5,63          |0                    |0                  |
+
+<img width="2320" height="495" alt="image" src="https://github.com/user-attachments/assets/1be500d0-5f4c-4754-bba9-165627c9486a" />
+
+<img width="2043" height="740" alt="image" src="https://github.com/user-attachments/assets/6b9d3c24-efdd-4433-b434-88d6eddd9583" />
+
+<img width="2023" height="511" alt="image" src="https://github.com/user-attachments/assets/aebfc059-5621-4727-8cd2-3701f6cf643e" />
+
+<img width="2028" height="567" alt="image" src="https://github.com/user-attachments/assets/a465b306-33c6-48d0-aaef-bc1520f9f16c" />
+
+<img width="2016" height="612" alt="image" src="https://github.com/user-attachments/assets/3047bd85-f72b-4909-a856-0b24673c1108" />
+
+<img width="1741" height="788" alt="image" src="https://github.com/user-attachments/assets/84f87b44-331b-40af-9523-379e5087618d" />
+
+<img width="1736" height="821" alt="image" src="https://github.com/user-attachments/assets/fe95a4d8-26df-462b-a76c-41d41e95f57e" />
+
+<img width="2257" height="691" alt="image" src="https://github.com/user-attachments/assets/8ebdae21-5146-43b1-95d7-66ed68710fd6" />
+
+<img width="1299" height="752" alt="image" src="https://github.com/user-attachments/assets/12873110-034d-4b25-9f3f-c2118af1826b" />
