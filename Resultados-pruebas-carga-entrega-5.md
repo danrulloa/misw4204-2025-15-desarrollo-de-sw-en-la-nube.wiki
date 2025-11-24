@@ -224,17 +224,17 @@ ubuntu@ip-172-31-65-7:~$ k6 run 3sostenidaCorta.js
 running (5m01.2s), 0/5 VUs, 15324 complete and 0 interrupted iterations
 default ✓ [======================================] 0/5 VUs  5m1s
 
-<img width="2335" height="508" alt="image" src="https://github.com/user-attachments/assets/b0aae258-3308-4d2c-9661-7408d7d997e1" />
+<img width="900" height="400" alt="image" src="https://github.com/user-attachments/assets/b0aae258-3308-4d2c-9661-7408d7d997e1" />
 
-<img width="2079" height="491" alt="image" src="https://github.com/user-attachments/assets/a814af7f-89a9-4e5b-91c5-b973d5e4fe5e" />
+<img width="750" height="350" alt="image" src="https://github.com/user-attachments/assets/a814af7f-89a9-4e5b-91c5-b973d5e4fe5e" />
 
-<img width="2059" height="554" alt="image" src="https://github.com/user-attachments/assets/f54857ae-1505-4164-ad38-471d74133b3f" />
+<img width="750" height="350" alt="image" src="https://github.com/user-attachments/assets/f54857ae-1505-4164-ad38-471d74133b3f" />
 
-<img width="2059" height="483" alt="image" src="https://github.com/user-attachments/assets/f8435f83-ac6f-4560-a3eb-c169405a9b46" />
+<img width="750" height="350" alt="image" src="https://github.com/user-attachments/assets/f8435f83-ac6f-4560-a3eb-c169405a9b46" />
 
-<img width="2067" height="679" alt="image" src="https://github.com/user-attachments/assets/67b45ed4-ed2c-4c20-bdd8-510dd0ced247" />
+<img width="750" height="350" alt="image" src="https://github.com/user-attachments/assets/67b45ed4-ed2c-4c20-bdd8-510dd0ced247" />
 
-<img width="1808" height="786" alt="image" src="https://github.com/user-attachments/assets/9ad56aa1-8f42-46eb-813a-3c58ca11002e" />
+<img width="1000" height="350" alt="image" src="https://github.com/user-attachments/assets/9ad56aa1-8f42-46eb-813a-3c58ca11002e" />
 
 <img width="1802" height="824" alt="image" src="https://github.com/user-attachments/assets/20503f10-4645-4fa7-8b42-818e9ee2915a" />
 
