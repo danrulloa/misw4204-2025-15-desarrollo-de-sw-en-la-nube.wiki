@@ -440,3 +440,7 @@ Killed
 <img width="1737" height="785" alt="image" src="https://github.com/user-attachments/assets/158ce4a9-b2ee-414f-b344-f9166638f6a6" />
 
 <img width="2293" height="753" alt="image" src="https://github.com/user-attachments/assets/dbcaa397-79e8-40f6-acf3-6e50843e3a40" />
+
+|processed_60m_total|avg_per_min_60m|avg_per_sec_60m|processed_5m_total|avg_per_min_5m|avg_per_sec_5m|processed_last_minute|per_sec_last_minute|
+|-------------------|---------------|---------------|------------------|--------------|--------------|---------------------|-------------------|
+|1.301              |21,68          |0,361          |1.301             |260,2         |4,337         |0                    |0                  |
