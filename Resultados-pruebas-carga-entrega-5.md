@@ -844,4 +844,328 @@ default ✓ [======================================] 5/5 VUs  5m1s
 
 
 # 96MB
-##
+## 22:35
+
+ubuntu@ip-172-31-69-252:~$ k6 run 0unaPeticion.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 0unaPeticion.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 1       1.961052/s
+    checks_succeeded...: 100.00% 1 out of 1
+    checks_failed......: 0.00%   0 out of 1
+
+    ✓ upload status ok
+
+    HTTP
+    http_req_duration..............: avg=300.54ms min=300.54ms med=300.54ms max=300.54ms p(90)=300.54ms p(95)=300.54ms
+      { expected_response:true }...: avg=300.54ms min=300.54ms med=300.54ms max=300.54ms p(90)=300.54ms p(95)=300.54ms
+    http_req_failed................: 0.00% 0 out of 1
+    http_reqs......................: 1     1.961052/s
+
+    EXECUTION
+    iteration_duration.............: avg=509.74ms min=509.74ms med=509.74ms max=509.74ms p(90)=509.74ms p(95)=509.74ms
+    iterations.....................: 1     1.961052/s
+
+    NETWORK
+    data_received..................: 360 B 706 B/s
+    data_sent......................: 99 MB 194 MB/s
+
+
+
+
+running (00m00.5s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [======================================] 1 VUs  00m00.5s/10m0s  1/1 shared iters
+
+ubuntu@ip-172-31-69-252:~$ k6 run 1sanidad.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 1sanidad.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: Up to 5 looping VUs for 1m0s over 1 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+Killed
+
+ubuntu@ip-172-31-69-252:~$ k6 run 1sanidad.js----] 2/5 VUs  0m17.2s/1m00.0s
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 1sanidad.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 4 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: Up to 4 looping VUs for 1m0s over 1 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+Killed
+
+ubuntu@ip-172-31-69-252:~$ k6 run 1sanidad.js interrupted iterations
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 1sanidad.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 3 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: Up to 3 looping VUs for 1m0s over 1 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+Killed
+
+ubuntu@ip-172-31-69-252:~$ k6 run 1sanidad.js interrupted iterations
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 1sanidad.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: Up to 2 looping VUs for 1m0s over 1 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS
+
+    http_req_duration
+    ✓ 'p(95)<5000' p(95)=693.78ms
+
+    http_req_sending
+    ✓ 'p(95)<3000' p(95)=595.57ms
+
+    http_req_waiting
+    ✓ 'p(95)<4000' p(95)=102.51ms
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 85      1.404218/s
+    checks_succeeded...: 100.00% 85 out of 85
+    checks_failed......: 0.00%   0 out of 85
+
+    ✓ upload status ok
+
+    CUSTOM
+    timing_blocked.................: min=0.006966   avg=0.090724   med=0.009839   p(90)=0.011633   p(95)=0.013328   p(99)=1.173647
+    timing_connecting..............: min=0          avg=0.007615   med=0          p(90)=0          p(95)=0          p(99)=0.103559
+    timing_receiving...............: min=0.056899   avg=0.096254   med=0.080997   p(90)=0.143394   p(95)=0.165828   p(99)=0.283636
+    timing_sending.................: min=184.940239 avg=516.312324 med=534.710474 p(90)=564.437684 p(95)=595.578106 p(99)=634.757324
+    timing_waiting.................: min=71.161351  avg=90.560304  med=91.907301  p(90)=99.784156  p(95)=102.51271  p(99)=107.317108
+    upload_rate_mb_s...............: min=145.88237  avg=187.194741 med=176.203989 p(90)=212.776822 p(95)=234.683964 p(99)=294.622332
+
+    HTTP
+    http_req_duration..............: min=256.21ms   avg=606.96ms   med=627.28ms   p(90)=655.08ms   p(95)=693.78ms   p(99)=725.7ms
+      { expected_response:true }...: min=256.21ms   avg=606.96ms   med=627.28ms   p(90)=655.08ms   p(95)=693.78ms   p(99)=725.7ms
+    http_req_failed................: 0.00%  0 out of 85
+    http_reqs......................: 85     1.404218/s
+
+    EXECUTION
+    iteration_duration.............: min=506.51ms   avg=712.1ms    med=708.19ms   p(90)=758.89ms   p(95)=778.91ms   p(99)=794.99ms
+    iterations.....................: 85     1.404218/s
+    vus............................: 1      min=1       max=1
+    vus_max........................: 2      min=2       max=2
+
+    NETWORK
+    data_received..................: 31 kB  506 B/s
+    data_sent......................: 8.4 GB 139 MB/s
+
+
+
+
+running (1m00.5s), 0/2 VUs, 85 complete and 0 interrupted iterations
+default ✓ [======================================] 0/2 VUs  1m0s
+
+ubuntu@ip-172-31-69-252:~$ k6 run 2escalamiento.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 2escalamiento.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 8m30s max duration (incl. graceful stop):
+              * default: Up to 2 looping VUs for 8m0s over 2 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+Killed
+ubuntu@ip-172-31-69-252:~$ k6 run 2escalamiento.jserrupted iterations
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 2escalamiento.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 8m30s max duration (incl. graceful stop):
+              * default: Up to 1 looping VUs for 8m0s over 2 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS
+
+    http_req_duration
+    ✓ 'p(95)<1000' p(95)=693.25ms
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 868     1.806903/s
+    checks_succeeded...: 100.00% 868 out of 868
+    checks_failed......: 0.00%   0 out of 868
+
+    ✓ upload status ok
+
+    CUSTOM
+    timing_blocked.................: min=0.006307   avg=0.032039   med=0.010054   p(90)=0.011414   p(95)=0.012003   p(99)=0.062948
+    timing_connecting..............: min=0          avg=0.000669   med=0          p(90)=0          p(95)=0          p(99)=0
+    timing_receiving...............: min=0.055669   avg=0.111674   med=0.084038   p(90)=0.19112    p(95)=0.280102   p(99)=0.36387
+    timing_sending.................: min=158.29945  avg=359.399235 med=443.994195 p(90)=547.05619  p(95)=557.893269 p(99)=608.775434
+    timing_waiting.................: min=65.746664  avg=108.489609 med=99.919562  p(90)=142.810437 p(95)=145.087334 p(99)=156.469646
+    upload_rate_mb_s...............: min=119.479224 avg=344.100361 med=212.206016 p(90)=567.217843 p(95)=577.528083 p(99)=588.958188
+
+    HTTP
+    http_req_duration..............: min=239.79ms   avg=468ms      med=574.06ms   p(90)=682.48ms   p(95)=693.25ms   p(99)=758.96ms
+      { expected_response:true }...: min=239.79ms   avg=468ms      med=574.06ms   p(90)=682.48ms   p(95)=693.25ms   p(99)=758.96ms
+    http_req_failed................: 0.00%  0 out of 868
+    http_reqs......................: 868    1.806903/s
+
+    EXECUTION
+    iteration_duration.............: min=309.65ms   avg=553.41ms   med=667.97ms   p(90)=758.36ms   p(95)=769.96ms   p(99)=837.66ms
+    iterations.....................: 868    1.806903/s
+    vus............................: 1      min=1        max=1
+    vus_max........................: 1      min=1        max=1
+
+    NETWORK
+    data_received..................: 313 kB 651 B/s
+    data_sent......................: 86 GB  179 MB/s
+
+
+
+
+running (8m00.4s), 0/1 VUs, 868 complete and 0 interrupted iterations
+default ✓ [======================================] 0/1 VUs  8m0s
+
+ubuntu@ip-172-31-69-252:~$ k6 run 3sostenidaCorta.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 3sostenidaCorta.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 5m31s max duration (incl. graceful stop):
+              * default: Up to 2 looping VUs for 5m1s over 2 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 557     1.846477/s
+    checks_succeeded...: 100.00% 557 out of 557
+    checks_failed......: 0.00%   0 out of 557
+
+    ✓ upload status ok
+
+    HTTP
+    http_req_duration..............: avg=450.03ms min=237.25ms med=448.77ms max=806.45ms p(90)=676.6ms  p(95)=693.58ms
+      { expected_response:true }...: avg=450.03ms min=237.25ms med=448.77ms max=806.45ms p(90)=676.6ms  p(95)=693.58ms
+    http_req_failed................: 0.00%  0 out of 557
+    http_reqs......................: 557    1.846477/s
+
+    EXECUTION
+    iteration_duration.............: avg=541.55ms min=307.6ms  med=555.2ms  max=989.34ms p(90)=753.57ms p(95)=768.5ms
+    iterations.....................: 557    1.846477/s
+    vus............................: 1      min=1        max=1
+    vus_max........................: 2      min=2        max=2
+
+    NETWORK
+    data_received..................: 201 kB 665 B/s
+    data_sent......................: 55 GB  182 MB/s
+
+
+
+
+running (5m01.7s), 0/2 VUs, 557 complete and 0 interrupted iterations
+default ✓ [======================================] 0/2 VUs  5m1s
+
+ubuntu@ip-172-31-69-252:~$ k6 run 3sostenidaCorta.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 3sostenidaCorta.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 3 max VUs, 5m31s max duration (incl. graceful stop):
+              * default: Up to 3 looping VUs for 5m1s over 2 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+<img width="2344" height="510" alt="image" src="https://github.com/user-attachments/assets/8013837b-7ad3-4841-8e08-c11ea8a4afdc" />
+
+![ALB96MB_page-0001](https://github.com/user-attachments/assets/f56891bf-fb6b-4b7b-a5f0-d44d080b2a88)
+
+<img width="2035" height="419" alt="image" src="https://github.com/user-attachments/assets/fd21196b-9399-41cf-a5c3-c9472edfe557" />
+
+<img width="2066" height="452" alt="image" src="https://github.com/user-attachments/assets/b3fe741a-98e7-472c-915e-d2d5a27e1658" />
+
+<img width="2024" height="463" alt="image" src="https://github.com/user-attachments/assets/1c972041-1a98-43c2-8df5-291d0cee4779" />
+
+<img width="2057" height="479" alt="image" src="https://github.com/user-attachments/assets/80d5bd56-97cc-487e-8e74-663bd2a945fe" />
+
+<img width="2365" height="761" alt="image" src="https://github.com/user-attachments/assets/1ddfc57b-ab82-473b-930b-eb783b664404" />
+
+|processed_60m_total|avg_per_min_60m|avg_per_sec_60m|processed_5m_total|avg_per_min_5m|avg_per_sec_5m|processed_last_minute|per_sec_last_minute|
+|-------------------|---------------|---------------|------------------|--------------|--------------|---------------------|-------------------|
+|784                |13,07          |0,218          |784               |156,8         |2,613         |0                    |0                  |
+
+
+
+
