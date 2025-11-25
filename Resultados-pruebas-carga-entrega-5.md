@@ -576,3 +576,272 @@ default ✓ [======================================] 2 VUs  5m0s
 <img width="2257" height="691" alt="image" src="https://github.com/user-attachments/assets/8ebdae21-5146-43b1-95d7-66ed68710fd6" />
 
 <img width="1299" height="752" alt="image" src="https://github.com/user-attachments/assets/12873110-034d-4b25-9f3f-c2118af1826b" />
+
+# 50MB Segundo intento
+## 21:35
+
+ubuntu@ip-172-31-69-252:~$ k6 run 0unaPeticion.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 0unaPeticion.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 1       2.278522/s
+    checks_succeeded...: 100.00% 1 out of 1
+    checks_failed......: 0.00%   0 out of 1
+
+    ✓ upload status ok
+
+    HTTP
+    http_req_duration..............: avg=268.19ms min=268.19ms med=268.19ms max=268.19ms p(90)=268.19ms p(95)=268.19ms
+      { expected_response:true }...: avg=268.19ms min=268.19ms med=268.19ms max=268.19ms p(90)=268.19ms p(95)=268.19ms
+    http_req_failed................: 0.00% 0 out of 1
+    http_reqs......................: 1     2.278522/s
+
+    EXECUTION
+    iteration_duration.............: avg=438.74ms min=438.74ms med=438.74ms max=438.74ms p(90)=438.74ms p(95)=438.74ms
+    iterations.....................: 1     2.278522/s
+
+    NETWORK
+    data_received..................: 360 B 820 B/s
+    data_sent......................: 51 MB 116 MB/s
+
+
+
+
+running (00m00.4s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [======================================] 1 VUs  00m00.4s/10m0s  1/1 shared iters
+
+ubuntu@ip-172-31-69-252:~$ k6 run 1sanidad.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 1sanidad.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: Up to 5 looping VUs for 1m0s over 1 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS
+
+    http_req_duration
+    ✓ 'p(95)<5000' p(95)=2.21s
+
+    http_req_sending
+    ✓ 'p(95)<3000' p(95)=1.81s
+
+    http_req_waiting
+    ✓ 'p(95)<4000' p(95)=727.09ms
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 105     1.725988/s
+    checks_succeeded...: 100.00% 105 out of 105
+    checks_failed......: 0.00%   0 out of 105
+
+    ✓ upload status ok
+
+    CUSTOM
+    timing_blocked.................: min=0.007309   avg=0.173043   med=0.011596   p(90)=0.292979    p(95)=0.937428   p(99)=1.798771
+    timing_connecting..............: min=0          avg=0.025971   med=0          p(90)=0           p(95)=0          p(99)=0.627353
+    timing_receiving...............: min=0.040571   avg=0.401715   med=0.119596   p(90)=0.595226    p(95)=1.469046   p(99)=5.746592
+    timing_sending.................: min=174.817626 avg=952.260052 med=868.787357 p(90)=1738.255767 p(95)=1814.23431 p(99)=1893.328712
+    timing_waiting.................: min=53.038507  avg=325.353981 med=220.027141 p(90)=635.263249  p(95)=727.099422 p(99)=1288.225827
+    upload_rate_mb_s...............: min=25.538321  avg=65.759206  med=55.731827  p(90)=114.080364  p(95)=131.40449  p(99)=141.724676
+
+    HTTP
+    http_req_duration..............: min=272.55ms   avg=1.27s      med=1.2s       p(90)=2.15s       p(95)=2.21s      p(99)=2.32s
+      { expected_response:true }...: min=272.55ms   avg=1.27s      med=1.2s       p(90)=2.15s       p(95)=2.21s      p(99)=2.32s
+    http_req_failed................: 0.00%  0 out of 105
+    http_reqs......................: 105    1.725988/s
+
+    EXECUTION
+    iteration_duration.............: min=515.01ms   avg=1.45s      med=1.41s      p(90)=2.32s       p(95)=2.42s      p(99)=2.48s
+    iterations.....................: 105    1.725988/s
+    vus............................: 4      min=1        max=4
+    vus_max........................: 5      min=5        max=5
+
+    NETWORK
+    data_received..................: 38 kB  621 B/s
+    data_sent......................: 5.3 GB 88 MB/s
+
+
+
+
+running (1m00.8s), 0/5 VUs, 105 complete and 0 interrupted iterations
+default ✓ [======================================] 0/5 VUs  1m0s
+
+ubuntu@ip-172-31-69-252:~$ k6 run 2escalamiento.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 2escalamiento.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 8m30s max duration (incl. graceful stop):
+              * default: Up to 5 looping VUs for 8m0s over 2 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+WARN[0224] Upload lento: sending=5696.691095 ms, size=48.42 MB, rate=8.50 MB/s  source=console
+WARN[0224] Upload lento: sending=5714.130558 ms, size=48.42 MB, rate=8.47 MB/s  source=console
+WARN[0224] Upload lento: sending=19038.828718 ms, size=48.42 MB, rate=2.54 MB/s  source=console
+WARN[0224] Upload lento: sending=19294.412391 ms, size=48.42 MB, rate=2.51 MB/s  source=console
+WARN[0224] Upload lento: sending=19113.719469 ms, size=48.42 MB, rate=2.53 MB/s  source=console
+WARN[0242] Upload lento: sending=5876.930179 ms, size=48.42 MB, rate=8.24 MB/s  source=console
+WARN[0242] Upload lento: sending=3704.245037 ms, size=48.42 MB, rate=13.07 MB/s  source=console
+WARN[0243] Upload lento: sending=7034.3786 ms, size=48.42 MB, rate=6.88 MB/s  source=console
+WARN[0243] Upload lento: sending=5066.369238 ms, size=48.42 MB, rate=9.56 MB/s  source=console
+WARN[0356] Request Failed                                error="Post \"http://anb-alb-340855830.us-east-1.elb.amazonaws.com/api/videos/upload\": write tcp 172.31.69.252:35392->3.209.28.40:80: use of closed network connection"
+WARN[0371] Upload lento: sending=99741.651974 ms, size=48.42 MB, rate=0.49 MB/s  source=console
+WARN[0371] Upload lento: sending=126154.974377 ms, size=48.42 MB, rate=0.38 MB/s  source=console
+WARN[0371] Upload lento: sending=8184.881389 ms, size=48.42 MB, rate=5.92 MB/s  source=console
+WARN[0446] Request Failed                                error="Post \"http://anb-alb-340855830.us-east-1.elb.amazonaws.com/api/videos/upload\": http: server closed idle connection"
+
+
+  █ THRESHOLDS
+
+    http_req_duration
+    ✗ 'p(95)<1000' p(95)=2.96s
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 344    0.619441/s
+    checks_succeeded...: 99.70% 343 out of 344
+    checks_failed......: 0.29%  1 out of 344
+
+    ✗ upload status ok
+      ↳  99% — ✓ 343 / ✗ 1
+
+    CUSTOM
+    timing_blocked.................: min=0.003612 avg=79.246998  med=0.011106    p(90)=0.034099    p(95)=0.713587    p(99)=280.473381
+    timing_connecting..............: min=0        avg=0.204989   med=0           p(90)=0           p(95)=0           p(99)=2.590832
+    timing_receiving...............: min=0        avg=103.559833 med=0.147553    p(90)=6.492131    p(95)=13.345924   p(99)=1159.8007
+    timing_sending.................: min=0        avg=2123.10978 med=1235.786173 p(90)=2006.307603 p(95)=2419.201927 p(99)=19081.516446
+    timing_waiting.................: min=0        avg=328.948164 med=229.757155  p(90)=699.584178  p(95)=930.476239  p(99)=1567.212585
+    upload_rate_mb_s...............: min=0.383807 avg=52.456901  med=38.660185   p(90)=107.205188  p(95)=108.934709  p(99)=119.615095
+
+    HTTP
+    http_req_duration..............: min=0s       avg=2.76s      med=1.64s       p(90)=2.69s       p(95)=2.96s       p(99)=19.73s
+      { expected_response:true }...: min=315.96ms avg=2.78s      med=1.64s       p(90)=2.7s        p(95)=2.97s       p(99)=19.73s
+    http_req_failed................: 0.57%  2 out of 346
+    http_reqs......................: 346    0.623042/s
+
+    EXECUTION
+    iteration_duration.............: min=452.87ms avg=4.08s      med=1.7s        p(90)=2.79s       p(95)=3.36s       p(99)=2m6s
+    iterations.....................: 344    0.619441/s
+    vus............................: 5      min=1        max=5
+    vus_max........................: 5      min=5        max=5
+
+    NETWORK
+    data_received..................: 124 kB 224 B/s
+    data_sent......................: 18 GB  32 MB/s
+
+
+
+
+running (9m15.3s), 0/5 VUs, 344 complete and 5 interrupted iterations
+default ✓ [======================================] 5/5 VUs  8m0s
+ERRO[0556] thresholds on metrics 'http_req_duration' have been crossed
+
+ubuntu@ip-172-31-69-252:~$ k6 run 3sostenidaCorta.js
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: 3sostenidaCorta.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 5m31s max duration (incl. graceful stop):
+              * default: Up to 5 looping VUs for 5m1s over 2 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+WARN[0086] Request Failed                                error="Post \"http://anb-alb-340855830.us-east-1.elb.amazonaws.com/api/videos/upload\": write tcp 172.31.69.252:50336->98.95.44.72:80: use of closed network connection"
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 73     0.215139/s
+    checks_succeeded...: 98.63% 72 out of 73
+    checks_failed......: 1.36%  1 out of 73
+
+    ✗ upload status ok
+      ↳  98% — ✓ 72 / ✗ 1
+
+    HTTP
+    http_req_duration..............: avg=7.21s  min=0s       med=2.32s max=1m17s p(90)=35.52s p(95)=42.77s
+      { expected_response:true }...: avg=7.31s  min=205.96ms med=2.34s max=1m17s p(90)=37.87s p(95)=42.82s
+    http_req_failed................: 1.36%  1 out of 73
+    http_reqs......................: 73     0.215139/s
+
+    EXECUTION
+    iteration_duration.............: avg=16.61s min=299.79ms med=2.44s max=3m32s p(90)=59.39s p(95)=1m33s
+    iterations.....................: 73     0.215139/s
+    vus............................: 4      min=4       max=5
+    vus_max........................: 5      min=5       max=5
+
+    NETWORK
+    data_received..................: 26 kB  77 B/s
+    data_sent......................: 3.7 GB 11 MB/s
+
+
+
+
+running (5m39.3s), 0/5 VUs, 72 complete and 5 interrupted iterations
+default ✓ [======================================] 5/5 VUs  5m1s
+
+<img width="2338" height="506" alt="image" src="https://github.com/user-attachments/assets/0de63f95-ce29-4d01-93f1-7000a53b1b69" />
+
+<img width="2064" height="512" alt="image" src="https://github.com/user-attachments/assets/3e36dc32-a40f-4164-bcc9-efa8d718911c" />
+
+<img width="2069" height="328" alt="image" src="https://github.com/user-attachments/assets/19ecc98d-9b7e-46ba-b9c2-35c340c86c78" />
+
+<img width="2046" height="513" alt="image" src="https://github.com/user-attachments/assets/cd5f9ea9-2ad7-4478-98c8-d3d3979e914d" />
+
+<img width="2059" height="487" alt="image" src="https://github.com/user-attachments/assets/bf319939-8e34-4474-a493-4cb3745ac725" />
+
+### RDS
+<img width="2304" height="757" alt="image" src="https://github.com/user-attachments/assets/93d19df4-c705-4588-b3dd-d5ef0f92f9c3" />
+![ALB50MB_page-0001](https://github.com/user-attachments/assets/38d90ec8-2fff-4188-9e82-aa903d2e6c03)
+
+<img width="1805" height="778" alt="image" src="https://github.com/user-attachments/assets/d60c5e87-0bfb-4bb2-9849-35a4473f1926" />
+<img width="1810" height="808" alt="image" src="https://github.com/user-attachments/assets/6bfd73fa-0f47-48ce-b271-b14abd98d84f" />
+<img width="1795" height="782" alt="image" src="https://github.com/user-attachments/assets/97fd4775-d628-4c4f-93c3-019c1c9b05eb" />
+
+
+
+|processed_60m_total|avg_per_min_60m|avg_per_sec_60m|processed_5m_total|avg_per_min_5m|avg_per_sec_5m|processed_last_minute|per_sec_last_minute|
+|-------------------|---------------|---------------|------------------|--------------|--------------|---------------------|-------------------|
+|486                |8,1            |0,135          |486               |97,2          |1,62          |0                    |0                  |
+
+
+# 96MB
+##
