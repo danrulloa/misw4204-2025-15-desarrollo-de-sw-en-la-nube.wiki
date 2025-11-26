@@ -1,4 +1,4 @@
-# Cambios Arquitectónicos: Semana 6 → Semana 8 (Migración a ECS/Fargate)
+# Cambios Arquitectónicos: Semana 6 → Semana 8 
 
 Este documento resume los cambios y mejoras de arquitectura entre las versiones **semana 6** y **semana 8** de la infraestructura ANB, con énfasis en la migración desde un despliegue basado en **EC2** a uno gestionado por **Amazon ECS sobre Fargate**.
 
