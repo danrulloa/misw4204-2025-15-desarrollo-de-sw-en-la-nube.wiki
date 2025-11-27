@@ -365,7 +365,7 @@ El modelo PaaS mantiene la confiabilidad de Entrega 4 y aumenta el throughput gl
 
 
 # 4. Conclusiones Generales
-### Qué mejora o se mantiene igual con PaaS (ECS)
+### ¿Qué mejora o se mantiene igual con PaaS (ECS)?
 - **Menor latencia en archivos grandes (50MB y 96MB)** comparado con Entrega 4.  
 - **Mayor RPS máximo** en todos los tamaños, especialmente 4MB.  
 - **Workers más estables**, con throughput significativamente mayor (MB/min).  
