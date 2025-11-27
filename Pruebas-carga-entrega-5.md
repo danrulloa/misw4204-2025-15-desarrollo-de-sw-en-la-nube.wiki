@@ -367,7 +367,7 @@ El modelo PaaS mantiene la confiabilidad de Entrega 4 y aumenta el throughput gl
   - Las corridas marcadas como FALLA se relacionan principalmente con saturación del laboratorio, no con un diseño deficiente.
 
 
-# 4. Conclusiones Generales (Adaptado a Entrega 5)
+# 4. Conclusiones Generales
 
 ## 4.1 Cumplimiento de Objetivos
 
@@ -382,7 +382,7 @@ El modelo PaaS mantiene la confiabilidad de Entrega 4 y aumenta el throughput gl
 
 ---
 
-## 4.2 Capacidad del Sistema (Resultados Reales Entrega 5)
+## 4.2 Capacidad del Sistema
 
 ### Core API (ECS PaaS)
 
