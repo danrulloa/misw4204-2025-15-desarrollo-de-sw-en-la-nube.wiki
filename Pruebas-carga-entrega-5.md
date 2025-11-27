@@ -365,6 +365,24 @@ El modelo PaaS mantiene la confiabilidad de Entrega 4 y aumenta el throughput gl
 
 
 # 4. Conclusiones Generales
+### Qué mejora o se mantiene igual con PaaS (ECS)
+- **Menor latencia en archivos grandes (50MB y 96MB)** comparado con Entrega 4.  
+- **Mayor RPS máximo** en todos los tamaños, especialmente 4MB.  
+- **Workers más estables**, con throughput significativamente mayor (MB/min).  
+- **Arquitectura más simple de operar**: ECS elimina la administración directa de EC2/ASG.  
+- **Autoscaling más reactivo y predecible** gracias a métricas de ECS y ALB.  
+- **0% errores de procesamiento** en todos los tamaños de video.  
+- **Despliegue multi-AZ garantizado por defecto**.
+
+### Cuellos de botella que se mantienen (FFmpeg, red)
+- **FFmpeg continúa siendo el cuello de botella principal** en procesamiento, especialmente para videos grandes.  
+- **Subida de video (upload)** sigue siendo una operación costosa y sensible al ancho de banda del cliente.  
+
+### Recomendaciones de escalamiento o configuración futura
+- **Aumentar memoria CPU/memoria de Workers ECS** para mejorar rendimiento de FFmpeg.  
+- **Evaluar concurrencia interna del Worker** (ejecución paralela controlada).  
+- **Crear un conjunto de pruebas garantizado fuera de AWS Academy** para obtener métricas sin interferencias.  
+- **Agregar métricas personalizadas**: tiempo de subida, tamaño de payload, tiempo de FFmpeg por tipo de operación.  
 
 ## 4.1 Cumplimiento de Objetivos
 
