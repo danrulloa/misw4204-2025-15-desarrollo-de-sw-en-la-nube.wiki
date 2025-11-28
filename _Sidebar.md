@@ -24,7 +24,6 @@
   * [Pruebas de Carga](Pruebas-carga-entrega-4)
   * [Sonar Entrega 4](sonar-entrega-4)
 * [Entrega 5 - Final](Entrega-5)
-  * [Resultados Pruebas de Carga](Resultados-pruebas-carga-entrega-5)
   * [Pruebas de Carga](Pruebas-carga-entrega-5)
   * [Sonar Entrega 5](sonar-entrega-5)
 
