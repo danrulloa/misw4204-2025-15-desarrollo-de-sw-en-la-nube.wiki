@@ -185,8 +185,8 @@ Dentro de todas las task definitions.
 
 ### 9.1 Diagrama de Componentes
 
-<img width="1626" height="1020" alt="bLDRRkis4FtNAWR-QN81rO-a5wc15jUFFWeuXHF5zO-1O4HD5JKIgPAK4xV8RnVGVNG3_SrEkfAEACfNCO8y4i2WPiuvSp0y_6GiQbiLUM0pcnDCVfv22FCCKuq5Ga8m9rFc6QKLmL541Kg4CuPyDulwtwDEqT9n4A2mIaDlPIhKcO8rnJr00oj3EWX4hge4UfDrr8C_Wm10AjRj_RASmN3mfVll3pzk9Ceu9672RIaScm4D" src="https://github.com/user-attachments/assets/b77da422-aec0-40cd-be24-7d8037d6ff37" />
+<img width="1000" height="650" alt="bLDRRkis4FtNAWR-QN81rO-a5wc15jUFFWeuXHF5zO-1O4HD5JKIgPAK4xV8RnVGVNG3_SrEkfAEACfNCO8y4i2WPiuvSp0y_6GiQbiLUM0pcnDCVfv22FCCKuq5Ga8m9rFc6QKLmL541Kg4CuPyDulwtwDEqT9n4A2mIaDlPIhKcO8rnJr00oj3EWX4hge4UfDrr8C_Wm10AjRj_RASmN3mfVll3pzk9Ceu9672RIaScm4D" src="https://github.com/user-attachments/assets/b77da422-aec0-40cd-be24-7d8037d6ff37" />
 
 ### 9.2 Diagrama de Despliege
 
-<img width="1804" height="869" alt="fLHjRjj64FslKmnKe9NIAYhW0ZM4n0WbCwrH-SEINQC00M6udD2ioLrwTsd5AGBqLm_GdYEdo4roaivolR9aomsAo8PDpSnxyuRxPbyPYzesLTcnXIq9egCnVFhp7zWlCDTO8MG44rNLIfAqPA0tfmebmYuC89xCXwzHvsYft-cOgqBMo1WGeNvkRvbIax0eyvBMIbOn-AC3C4PnbMlLo6oYIgLVlC2bsTk3hrx_w7vSWT8P" src="https://github.com/user-attachments/assets/68862573-6af4-4ec5-8087-b65a4de9775b" />
+<img width="900" height="650" alt="fLHjRjj64FslKmnKe9NIAYhW0ZM4n0WbCwrH-SEINQC00M6udD2ioLrwTsd5AGBqLm_GdYEdo4roaivolR9aomsAo8PDpSnxyuRxPbyPYzesLTcnXIq9egCnVFhp7zWlCDTO8MG44rNLIfAqPA0tfmebmYuC89xCXwzHvsYft-cOgqBMo1WGeNvkRvbIax0eyvBMIbOn-AC3C4PnbMlLo6oYIgLVlC2bsTk3hrx_w7vSWT8P" src="https://github.com/user-attachments/assets/68862573-6af4-4ec5-8087-b65a4de9775b" />
